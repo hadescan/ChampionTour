@@ -1176,8 +1176,7 @@
   }
 
   function closeSportsCampus() {
-    const academyState = Academy.getState();
-    if (academyState.pendingRenovations > 0) return;
+
     document.getElementById('sportsCampusOverlay').hidden = true;
     document.body.classList.remove('campus-open');
   }
@@ -1195,7 +1194,7 @@
     document.getElementById('campusProgressText').textContent = academyState.completed
       ? 'Football Academy tamamlandı • Basketball Academy açıldı'
       : `Football Academy • ${academyState.appliedLevel} / ${academyState.maxLevel}`;
-    closeButton.hidden = academyState.pendingRenovations > 0;
+    closeButton.hidden = false;
     grid.innerHTML = '';
 
     Academy.getAcademies().forEach((academy) => {
@@ -1228,8 +1227,24 @@
           showToast('Önce mevcut akademiyi tamamla');
         }
       });
+      if (academy.id === 'football') drawRepairs(button.querySelector('.campus-academy-art'), academyState.appliedLevel);
       grid.appendChild(button);
     });
+  }
+
+  // Rebuild the visible layers from paid upgrades, including after reload.
+  function drawRepairs(scene, stage) {
+    scene.querySelector('.repair-layers')?.remove();
+    const layers = document.createElement('span');
+    layers.className = 'repair-layers';
+    layers.setAttribute('aria-hidden','true');
+    const steps = Academy.FOOTBALL_RENOVATIONS.slice(0, stage - 1);
+    for (const step of steps) {
+      const layer = document.createElement('span');
+      layer.className = 'repair-part repair-' + step.id;
+      layers.appendChild(layer);
+    }
+    scene.appendChild(layers);
   }
 
   function renderFootballRenovation() {
@@ -1242,6 +1257,16 @@
     document.getElementById('footballRenovationScreen').hidden = false;
     const campusVisual = document.getElementById('footballCampusVisual');
     campusVisual.dataset.stage = String(academyState.appliedLevel);
+    drawRepairs(campusVisual, academyState.appliedLevel);
+    campusVisual.querySelectorAll('.facility-pin').forEach(pin => pin.remove());
+    academyState.facilityProgress.slice(0,3).forEach((facility, index) => {
+      const pin = document.createElement('span');
+      pin.className = 'facility-pin pin-' + index;
+      pin.classList.toggle('built', facility.completed === facility.total);
+      pin.textContent = facility.name + '  ' + facility.completed + '/' + facility.total;
+      pin.style.setProperty('--built', (facility.progress * 100) + '%');
+      campusVisual.appendChild(pin);
+    });
     Array.from(campusVisual.classList)
       .filter((className) => className.startsWith('renovation-step-'))
       .forEach((className) => campusVisual.classList.remove(className));
@@ -1295,15 +1320,18 @@
       : '<span>Henüz hazır değil</span><small>Oyuna dön ve XP kazan</small>';
     actionButton.onclick = renovation
       ? () => {
+          if (actionButton.disabled) return;
           const result = Academy.applyNextRenovation();
           if (!result) return;
+          actionButton.disabled = true;
+          drawRepairs(campusVisual, Academy.getState().appliedLevel);
           document.getElementById('footballCampusVisual').classList.add('is-renovating');
           window.setTimeout(() => {
             document.getElementById('footballCampusVisual').classList.remove('is-renovating');
             renderAcademyWorld();
             renderPlayerProgression();
             showToast(`${result.renovation.title} tamamlandı`);
-            renderFootballRenovation();
+            if (!document.getElementById("sportsCampusOverlay").hidden && !document.getElementById("footballRenovationScreen").hidden) renderFootballRenovation();
           }, 420);
         }
       : () => closeSportsCampus();
@@ -1739,14 +1767,11 @@
     const deliverButton = document.createElement('button');
     deliverButton.className = 'order-deliver-button';
     deliverButton.type = 'button';
-    deliverButton.textContent = '✓';
+    deliverButton.textContent = '';
     deliverButton.hidden = true;
     deliverButton.disabled = true;
-    deliverButton.setAttribute('aria-label', 'Siparişi teslim et');
-    deliverButton.addEventListener('pointerdown', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-    });
+    deliverButton.setAttribute('aria-label', customer.textContent + ' siparişini teslim et');
+
     deliverButton.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -1893,20 +1918,21 @@
     }, { passive: false });
 
     root.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || event.target.closest('.order-deliver-button')) return;
+      if (event.button !== 0) return;
       pointerState = {
         id: event.pointerId,
         startX: event.clientX,
         startScroll: root.scrollLeft,
         moved: false
       };
-      root.setPointerCapture?.(event.pointerId);
+
     });
 
     root.addEventListener('pointermove', (event) => {
       if (!pointerState || pointerState.id !== event.pointerId) return;
       const distance = event.clientX - pointerState.startX;
       if (!pointerState.moved && Math.abs(distance) < 8) return;
+      if (!pointerState.moved) root.setPointerCapture?.(event.pointerId);
       pointerState.moved = true;
       root.classList.add('is-dragging');
       root.scrollLeft = pointerState.startScroll - distance;
@@ -3341,10 +3367,22 @@
     applyUiIcons();
     loadEnergy();
     createBoard();
+    document.getElementById('renovationExit').addEventListener('click', closeSportsCampus);
     document.getElementById('campusCloseButton').addEventListener(
       'click',
       closeSportsCampus
     );
+    const campusEntry = document.querySelector('.player-level-card');
+    campusEntry.title = 'Spor Kampüsü';
+    campusEntry.tabIndex = 0;
+    campusEntry.setAttribute('role','button');
+    campusEntry.addEventListener('click', () => openSportsCampus(false));
+    campusEntry.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openSportsCampus(false);
+      }
+    });
     document.getElementById('campusHudButton').addEventListener(
       'click',
       () => openAcademyInfo('guide')
@@ -3384,7 +3422,7 @@
     renderAcademyWorld();
     renderEnergy();
     clearItemInfo();
-    if (Academy.getState().pendingRenovations > 0) {
+    if (Academy.getState().nextRenovation?.affordable) {
       window.setTimeout(() => openSportsCampus(false), 320);
     }
     window.setInterval(() => {

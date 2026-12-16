@@ -1662,3 +1662,420 @@ h2 {
     1px 1px 0 rgba(15, 50, 70, .92),
     0 2px 2px rgba(5, 33, 48, .48);
 }
+
+/* Normalize transparent margins without changing slot sizes or touch targets. */
+img[src*='football_lv1.png'] { --art-fit: 1.79; }
+img[src*='football_lv2.png'] { --art-fit: 1.72; }
+img[src*='football_lv3.png'] { --art-fit: 1.72; }
+img[src*='football_lv4.png'] { --art-fit: 1.72; }
+img[src*='football_lv5.png'] { --art-fit: 1.85; }
+img[src*='football_lv6.png'] { --art-fit: 1.79; }
+img[src*='hydration_lv1.png'] { --art-fit: 2.38; }
+img[src*='hydration_lv2.png'] { --art-fit: 2; }
+img[src*='hydration_lv3.png'] { --art-fit: 1.12; }
+img[src*='hydration_lv4.png'] { --art-fit: 1.72; }
+img[src*='hydration_lv5.png'] { --art-fit: 1.67; }
+img[src*='hydration_lv6.png'] { --art-fit: 1.85; }
+img[src*='trophy_lv1.png'] { --art-fit: 1.79; }
+img[src*='trophy_lv2.png'] { --art-fit: 1.72; }
+img[src*='trophy_lv3.png'] { --art-fit: 1.72; }
+img[src*='trophy_lv4.png'] { --art-fit: 1.85; }
+img[src*='trophy_lv5.png'] { --art-fit: 1.92; }
+img[src*='trophy_lv6.png'] { --art-fit: 1.92; }
+img[src*='training_lv1.png'] { --art-fit: 2.5; }
+img[src*='training_lv2.png'] { --art-fit: 1.72; }
+img[src*='training_lv3.png'] { --art-fit: 1.85; }
+img[src*='training_lv4.png'] { --art-fit: 2; }
+img[src*='training_lv5.png'] { --art-fit: 1.85; }
+img[src*='training_lv6.png'] { --art-fit: 1.79; }
+img[src*='football_lv10.png'] { --art-fit: 1.85; }
+img[src*='football_lv11.png'] { --art-fit: 1.85; }
+img[src*='football_lv12.png'] { --art-fit: 1.72; }
+img[src*='football_lv7.png'] { --art-fit: 1.79; }
+img[src*='football_lv8.png'] { --art-fit: 1.72; }
+img[src*='football_lv9.png'] { --art-fit: 1.85; }
+
+.order-item-chip img,
+.order-items.multi-item .order-item-chip img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  scale: var(--art-fit, 1);
+  pointer-events: none;
+  filter: contrast(1.08) drop-shadow(0 1px 0.65px #66390050);
+}
+.cell .ball-wrap {
+  --item-visual-scale: 1;
+  transform: translate3d(-50%, -50%, 0);
+}
+.cell .ball {
+  transform: none;
+  scale: calc(var(--art-fit, 1) * .94);
+  pointer-events: none;
+  filter: contrast(1.08) drop-shadow(0 1px 0.65px #07353666);
+}
+.cell .producer-image {
+  scale: 1.07;
+  filter: contrast(1.12) saturate(1.12) drop-shadow(0 2px 1px #153c3a55);
+}
+.storage-button img, .sell-button img { scale: 1.5; pointer-events: none; }
+.order-reward strong { font-size: clamp(9px, 2.7vw, 11px); }
+.order-reward i { font-size: 10px; }
+/* Keep the intrinsic width of controls from expanding the game column. */
+.game { grid-template-columns: minmax(0, 1fr); }
+.game > * { min-width: 0; }
+
+/* Keep a fixed band for the requests, giving the portrait the remaining space. */
+:root { --ct-orders-height: clamp(185px, 23.5dvh, 216px); }
+.order-card {
+  --chip-row: clamp(50px, 14vw, 61px);
+  --reward-row: clamp(18px, 2.5dvh, 23px);
+  --request-band: calc(clamp(20px, 2.75dvh, 25px) + 9px + var(--chip-row) + 5px + var(--reward-row));
+}
+.customer-portrait {
+  top: 0;
+  width: 98%;
+  height: calc(100% - var(--request-band) + 10px);
+}
+.customer-portrait img {
+  filter: saturate(1.08) contrast(1.04) drop-shadow(0 1px 1px #fff7cd) drop-shadow(0 3px 3px #42251145);
+}
+.order-customer-name {
+  top: calc(100% - var(--request-band));
+  font: 600 clamp(14px, 3.95vw, 17px)/1 "DynaPuff HUD", "Fredoka", sans-serif;
+  color: #3b315f;
+  background: linear-gradient(#fffdf1 10%,#ffecb8 72%,#ffd684);
+  border: 1px solid #df9945;
+  box-shadow: inset 0 2px #fffef6, 0 2px #a4652b99, 0 3px 4px #73390929;
+}
+.order-items {
+  top: auto;
+  bottom: calc(var(--reward-row) + 5px);
+  height: var(--chip-row);
+}
+.order-item-chip.item-ready::after { content: "\2713"; }
+.game-header .hud-capsule {
+  background: linear-gradient(#467e99,#235477);
+  border-radius: 22px;
+  box-shadow: inset 0 2px 1px #ffffff60,inset 0 -3px #173c6380,0 0 0 1.5px #ffe69a,0 3px 3px #44291455;
+}
+.game-header .hud-reference-image {
+  filter: saturate(1.19) brightness(1.08) drop-shadow(0 1px 1px #fff4da) drop-shadow(0 2px 1px #30205777);
+}
+.game-header .energy-reference-image { rotate: 6deg; transform-origin: left top; }
+.game-header .gem-reference-image { rotate: -7deg; transform-origin: left top; }
+.game-header :is(#energyValue,#coinValue,#gemValue,#playerLevelValue),
+.game-header .level-copy strong {
+  font-family: "DynaPuff HUD", "Fredoka", sans-serif;
+  font-weight: 600;
+  color: #fff0a1;
+  text-shadow: 0 2px 1px #152846;
+}
+
+/* Bottom controls keep their price, capacity and confirmation states. */
+#itemInfoPanel { background:linear-gradient(110deg,#fff8dd,#ffe6ad); }
+#storageButton, #sellButton:not([hidden]) {
+  padding: 2px;
+  grid-template-rows: minmax(0,1fr) auto auto;
+  justify-items:center;
+  align-items:center;
+  gap: 1px;
+  font:600 14px/1.05 "DynaPuff HUD","Fredoka",sans-serif;
+  text-shadow:0 1px 1px #10294088;
+}
+#itemInfoPanel:not(.is-producer) #sellButton:not([hidden]) {display:grid;}
+#storageButton {background:linear-gradient(#23a9aa,#086575);}
+#storageButton img, #sellButton img {
+  width: 100%; height:100%; min-height:0; max-height:40px;
+  object-fit:contain; scale:1; filter:drop-shadow(0 1px 1px #fff9);
+}
+#storageButton::before, #sellButton::before {grid-row:2; content:"Depo";}
+#sellButton::before {content:"Sat";}
+#sellButton.is-confirming::before {content:none;}
+#storageButton span,#sellButton span {
+  grid-row:3; font:700 12px/1.14 "Fredoka",sans-serif;
+  padding:1px 6px; border-radius:10px; background:#14395166;
+}
+#sellButton {background:linear-gradient(#ffcf62,#cc681c);color:white;}
+#sellButton:disabled {
+  opacity:1; filter:none; color:#635845; background:linear-gradient(#f7ebd1,#e4cfa7);
+  border-color:#caba93;box-shadow:0 2px #bb9f72; text-shadow:none;
+}
+#sellButton:disabled span {background:#fff9e1;}
+#itemInfoName {font:600 clamp(14px,3.8vw,16px)/1.09 "DynaPuff HUD","Fredoka",sans-serif;color:#283755;}
+#itemInfoDescription, #itemInfoPanel.is-producer #itemInfoDescription {
+  font:600 clamp(12px,3.1vw,13px)/1.17 "Fredoka",sans-serif;
+  color:#35545d;margin-top:4px;
+}
+#itemInfoLevel {font-size:11px;}
+#itemInfoPanel:has(#itemInfoIcon[src$="sports_bag.svg"]) .item-info-icon-wrap {display:none;}
+#itemInfoPanel:has(#itemInfoIcon[src$="sports_bag.svg"]) .item-info-copy {left:clamp(72px,20vw,84px);right:clamp(76px,21vw,89px);}
+#itemInfoPanel:has(#itemInfoIcon[src$="sports_bag.svg"]) #itemInfoName {font-size:17px;}
+#itemInfoIcon {scale:calc(var(--art-fit,1) * .91); pointer-events:none;}
+:root { --ct-info-height: clamp(91px,10.5dvh,98px); }
+#storageButton, #sellButton:not([hidden]) {top:4px;bottom:6px;padding:1px;gap:0;}
+#storageButton img, #sellButton img {grid-row:1;scale:1.08;}
+#itemInfoPanel #itemInfoButton {
+  left:calc(clamp(64px, 17.7vw, 74px) + clamp(57px, 15.6vw, 66px) - 22px);
+  right:auto;top:auto;bottom:4px;transform:none;z-index:4;
+  width:26px;height:26px;min-width:26px;min-height:26px;
+  background:#226782;color:white;border:2px solid #fff5c4;border-radius:50%;
+  font:700 16px/1 "Fredoka",sans-serif;padding:0;
+}
+#itemInfoPanel:not(.is-producer) .item-info-copy {right:clamp(70px,19vw,82px);}
+
+/* Complete variable font for Turkish labels, numeric counters and dialogs. */
+@font-face {
+  font-family: "Academy Puff";
+  src: url("assets/fonts/DynaPuff.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+html body, html body *, html body *::before, html body *::after {
+  font-family: "Academy Puff", "Fredoka", sans-serif !important;
+}
+#itemInfoDescription, .modal p { font-weight: 450; line-height:1.25; }
+.order-customer-name, #itemInfoName {font-weight: 650;}
+#storageButton img, #sellButton img {filter:drop-shadow(0 2px 1px #37161855);scale:1.13;}
+#sellButton:disabled img {filter:saturate(.75) drop-shadow(0 1px 1px #65320944);}
+
+/* One delivery target, separate from the item detail controls. */
+.order-card.order-ready {
+  background:transparent;
+  box-shadow:none;
+}
+.order-card.order-ready .customer-portrait {
+  width:96%;
+  border-radius:20px 20px 12px 12px;
+  background:radial-gradient(ellipse at 50% 65%, #fffca7 0%,#aaf63a 43%,#18b85a 86%);
+  box-shadow:inset 0 0 0 3px #ffdb56,inset 0 0 0 5px #fff8be;
+}
+.order-ready .order-customer-name {
+  background:linear-gradient(#16894b,#05633f);
+  color:white;
+  text-shadow:0 1px 2px #053d2a;
+  border-color:#ffdb56;
+}
+.order-card .order-deliver-button:not([hidden]) {
+  display:block;
+  inset:0 2px auto;
+  width:auto;
+  height:calc(100% - var(--request-band) + clamp(20px,2.75dvh,25px));
+  border:0;
+  border-radius:18px;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+  cursor:pointer;
+  touch-action:pan-y;
+}
+.order-card .order-deliver-button::after {
+  content:"";
+  position:absolute;
+  right:4px;
+  top:5px;
+  width:clamp(24px,7vw,30px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#07844c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/90% no-repeat;
+  box-shadow:0 0 0 2px white,0 3px 5px #16432688;
+}
+.order-card .order-deliver-button:active {background:#fff7ab40;}
+.order-ready .order-item-chip.item-ready::after {display:none;}
+
+/* Sunlit academy and honey maple playing tray */
+.scene {
+  background: #9fbd72 url("assets/academy-sun.png") center 35% / cover no-repeat;
+  filter:none;
+}
+@media(min-aspect-ratio: 4/5) {
+  .scene { background-position:center 28%; }
+}
+.scene::before { background:linear-gradient(180deg,#6f451514,transparent 38%,#503b1222); }
+.board-frame {
+  border-radius:21px;
+  background:
+    repeating-linear-gradient(3deg,#fff4aa18 0 2px,transparent 3px 7px),
+    linear-gradient(110deg,#f8ba62,#fff0ae 23%,#e39b48 56%,#ffdc89 86%,#d78b3f);
+  box-shadow:0 2px 0 1px #985221,0 5px 9px #361d0aa6,inset 0 0 0 2px #ffe9a1,inset 0 -5px 0 #b8662f85;
+}
+.board-frame::before {
+  content:""; position:absolute;inset:6px; border-radius:15px;
+  background:#f7ecca; box-shadow:0 -2px 2px #914d28aa,0 2px #fff6c4;
+}
+.board {padding:8px;gap:2px;}
+.board .cell {
+  border-radius:clamp(7px,2.25vw,11px);
+  background:linear-gradient(155deg,#d2ead3,#b1d9c5);
+  box-shadow:inset 1px 2px 3px #668f8060,inset -1px -1px #edffde,0 1px #98784a66;
+}
+.board .cell:nth-child(even) {background:linear-gradient(150deg,#c6e6d4,#abd4bf);}
+.board .cell.item-selected {outline:3px solid #ffb233;outline-offset:-2px;background:#fff2ad;}
+.board .cell.producer-cell {background:radial-gradient(#fff4a8,#a9d6b2);}
+.board-frame::after {
+  content:"";position:absolute;pointer-events:none;inset:-4px;z-index:4;
+  background:url("assets/icons/blossom.svg") left bottom/26px 26px no-repeat,
+    url("assets/icons/blossom.svg") right top/19px 19px no-repeat;
+}
+.order-card:not(.order-ready) .order-items {background:#ffefbeab;box-shadow:0 1px 2px #753e2033;}
+/* Illustrated campus */
+.sports-campus-overlay {background:linear-gradient(#123a4c73,#18372aa1),url("assets/academy-sun.png") center/cover;}
+.sports-campus-screen,.football-renovation-screen {border-color:#ffdf95;box-shadow:0 4px 0 #ac622f,0 15px 42px #11263377;}
+.campus-screen-header,.renovation-header {background:linear-gradient(120deg,#fff5cf,#fff0b6 55%,#f8d18a);border-bottom:2px solid #da9947;}
+.campus-map {background:linear-gradient(150deg,#f8e4b5,#efc781);grid-auto-rows:minmax(210px,1fr);padding:16px;gap:14px;}
+.campus-academy-card {display:grid;grid-template-rows:minmax(0,1fr) auto;border:3px solid #ffefc1;background:#fff6db;box-shadow:0 3px #bf7c42,0 5px 9px #6d401e44;}
+.campus-academy-card.is-active {border-color:#26965f;box-shadow:0 3px #176946,0 5px 9px #6d401e44;}
+.campus-academy-card.is-locked {opacity:1;filter:none;}
+.campus-academy-card .campus-academy-art,
+.campus-academy-card.is-locked .campus-academy-art {
+  height:100%; width:100%;
+  background:url("assets/campus-scenes.png") var(--cx,0%) var(--cy,0%)/202% 305% no-repeat;
+  border-bottom:2px solid #efb659;
+}
+.campus-academy-card.is-locked .campus-academy-art {filter:saturate(.72);}
+.campus-art-basketball,.campus-art-shooting,.campus-art-horse {--cx:100%;}
+.campus-art-baseball,.campus-art-shooting {--cy:50%;}
+.campus-art-swimming,.campus-art-horse {--cy:100%;}
+.campus-academy-art > * {display:none;}
+.campus-academy-copy {padding:9px 12px 15px;min-height:92px;}
+.campus-academy-copy strong {font-size:clamp(14px,1.7vw,19px);color:#21455b;}
+.campus-academy-copy > span {font-weight:450;line-height:1.2;color:#5c5144;}
+.campus-card-status {top:7px;right:7px;bottom:auto;border:2px solid #fff1c2;box-shadow:0 2px 3px #3d210a66;}
+.campus-academy-card.is-locked .campus-card-status {background:#284353db;}
+#footballCampusVisual {
+  background:url("assets/campus-scenes.png") 0 0/202% 305% no-repeat;
+  overflow:hidden;isolation:isolate;
+}
+#footballCampusVisual > div {display:none;}
+#footballCampusVisual::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#24402842,transparent 24%);
+}
+#footballCampusVisual.renovation-step-pitch-grass {filter:saturate(1.12);}
+#footballCampusVisual.renovation-step-football-finale {filter:saturate(1.18) brightness(1.04);}
+.facility-progress-strip {background:#ffecc0;border-top:2px solid #f0b453;}
+.facility-progress-item {border-radius:14px;background:#fff9e4;}
+.renovation-action-panel {background:linear-gradient(#fff7db,#ffdf99);}
+@media(max-width:700px) {
+ .campus-map {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(188px,1fr);padding:9px;gap:9px;}
+ .campus-academy-copy {padding:7px 7px 12px;min-height:94px;}
+ .campus-academy-copy > span {font-size:11px;}
+ .campus-academy-copy strong {font-size:13px;line-height:1.15;}
+ .campus-card-status {width:24px;height:24px;top:4px;right:4px;}
+ #footballCampusVisual {background-size:auto 305%;background-position:7% 0;}
+ .campus-screen-header,.renovation-header {padding:12px;gap:8px;}
+ .campus-screen-header h2,.renovation-header h2 {font-size:22px;}
+}
+.player-level-card {cursor:pointer;}
+.board .cell.order-match {background:linear-gradient(#ecfdb8,#a7db73);box-shadow:inset 0 0 0 2px #71b453;}
+.board .cell.order-match-partial {background:#bada96;}
+.facility-pin {position:absolute;z-index:2;transform:translate(-50%,-50%);background:#164d50ed;border:2px solid #ffe391;border-radius:16px;color:#fff9dc;padding:6px 10px 9px;font-size:clamp(10px,1.5vw,15px);box-shadow:0 3px 5px #402f2477;white-space:nowrap;}
+.facility-pin::after {content:"";position:absolute;bottom:3px;left:10%;width:80%;height:4px;border-radius:9px;background:linear-gradient(to right,#c5f458 var(--built),#082d39 var(--built));}
+.facility-pin.built {background:#168454;}
+.pin-0 {left:24%;top:29%}.pin-1 {left:77%;top:36%}.pin-2 {left:52%;top:78%}
+@media(max-width:700px) {
+  #footballCampusVisual {background:url("assets/academy-portrait.png") center 43% /cover no-repeat;filter:none;}
+  .facility-progress-strip {scrollbar-width:none;}
+  .renovation-action-button:disabled {opacity:1;background:#586f68;color:white;box-shadow:0 3px #384c46;}
+  .campus-close-button {font-size:14px;padding:8px 14px;}
+}
+
+/* Keep both the image and its animated shadow within the playable slot. */
+.board .cell .ball-wrap, .board .cell.item-selected .ball-wrap,
+.board .cell .producer-wrap, .board .cell.item-selected .producer-wrap {
+  width:100%;height:100%;inset:0;transform:none;
+  display:grid;place-items:center;grid-template:100% / 100%;
+  overflow:clip;border-radius:inherit;animation:none;pointer-events:none;
+}
+.board .cell .ball {width:100%;height:100%;min-width:0;min-height:0;scale:calc(var(--art-fit,1.14) * .81);transform:none;}
+.board .cell img.ball[src*="/board-coin.svg"] {scale:.84;filter:drop-shadow(0 1px 1px #7e46194d);}
+.board .cell .producer-image {width:100%;height:100%;min-width:0;min-height:0;scale:1.03;transform:none;}
+.board .cell .merge-bubble {max-width:100%;max-height:100%;}
+
+/* Renovation layers share one coordinate system with the background. */
+#renovationExit {flex:none;white-space:nowrap;min-height:40px;padding:9px 18px;font-size:15px;}
+#footballCampusVisual, .campus-art-football {
+  --finished:url("assets/campus-scenes.png");
+  --scene-size:202% 305%;
+  --building:polygon(6% 30%,20% 30%,20% 12%,32% 12%,32% 29%,49% 30%,49% 56%,6% 56%);
+  --roof:polygon(5% 27%,19% 27%,19% 10%,33% 10%,33% 28%,48% 28%,49% 39%,5% 39%);
+  --pitch:polygon(2% 63%,67% 47%,100% 54%,94% 78%,42% 100%,0 100%);
+  --stand:polygon(68% 30%,100% 28%,100% 57%,68% 50%);
+  --base:polygon(5% 52%,49% 49%,49% 56%,5% 58%);
+  --seats:polygon(69% 40%,99% 42%,100% 54%,69% 49%);
+  --stand-top:polygon(68% 27%,100% 27%,100% 41%,68% 39%);
+  --garden:polygon(0 47%,48% 47%,48% 54%,0 66%);
+  --goal:polygon(3% 64%,20% 61%,22% 88%,3% 88%,3% 64%,75% 44%,90% 44%,90% 60%,75% 60%,75% 44%);
+  --flag-x:33%;--flag-y:16%;--sign-x:24%;--sign-y:40%;
+}
+#footballCampusVisual {background:url("assets/campus-scenes-old.png") 0 0 /var(--scene-size) no-repeat;filter:none;}
+#campusAcademyGrid .campus-academy-art {background-image:url("assets/campus-scenes-old.png");}
+.repair-layers,.campus-academy-art > .repair-layers,.repair-part {
+  display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.repair-layers {container-type:size;}
+.repair-part {background:var(--finished) 0 0 /var(--scene-size) no-repeat;}
+.repair-clubhouse-foundation {clip-path:var(--base);}
+.repair-clubhouse-walls {clip-path:var(--building);mask-image:linear-gradient(transparent 33%,black 42%);}
+.repair-clubhouse-roof {clip-path:var(--roof);}
+.repair-clubhouse-windows {clip-path:var(--building);}
+.repair-clubhouse-landscape {clip-path:var(--garden);}
+.repair-stands-concrete {clip-path:var(--stand);filter:saturate(.35) brightness(.87);}
+.repair-stands-seats {clip-path:var(--seats);}
+.repair-stands-roof {clip-path:var(--stand-top);}
+.repair-stands-boards {clip-path:var(--stand);}
+.repair-pitch-drainage {clip-path:var(--pitch);filter:sepia(.95) brightness(.83);opacity:.42;}
+.repair-pitch-base {clip-path:var(--pitch);background:repeating-linear-gradient(168deg,#b69962bf 0 3cqh,#c4a574bf 3cqh 6cqh);}
+.repair-pitch-grass {clip-path:var(--pitch);filter:saturate(.82);background:repeating-linear-gradient(165deg,#83ad40 0 5cqh,#91b74a 5cqh 10cqh);}
+.repair-goals {clip-path:var(--goal);}
+.repair-pitch-lines {clip-path:var(--pitch);}
+.repair-pitch-irrigation {clip-path:var(--pitch);filter:saturate(1.26);}
+.repair-main-path {clip-path:polygon(27% 100%,100% 74%,100% 100%);}
+.repair-champions-square {clip-path:polygon(0 78%,44% 100%,0 100%);}
+.repair-football-finale {filter:saturate(1.08);}
+.repair-academy-sign,.repair-clubhouse-flag,.repair-stands-vip,.repair-fitness-shell,
+.repair-fitness-equipment,.repair-locker-room,.repair-medical-room,.repair-campus-gate,
+.repair-training-pitch,.repair-floodlight-bases,.repair-floodlights {
+  inset:auto;z-index:1;display:grid;place-items:center;
+  font-size:min(2.5cqw,3cqh);color:#fff9db;background:#13596b;border:.42cqh solid #ffd576;
+  box-shadow:0 .4cqh .5cqh #33271877;border-radius:1cqh;
+}
+.repair-academy-sign {left:var(--sign-x);top:var(--sign-y);width:6%;height:5%;}
+.repair-academy-sign::after {content:"CT";}
+.repair-clubhouse-flag {left:var(--flag-x);top:var(--flag-y);width:6%;height:11%;border:0;border-left:.5cqh solid #fff3c4;border-radius:0;background:linear-gradient(#ee5334 0 24%,#ffd955 24% 42%,transparent 42%);clip-path:polygon(0 0,100% 0,83% 20%,100% 42%,15% 42%,15% 100%,0 100%);}
+.repair-stands-vip {right:5%;top:31%;padding:.5cqh 1cqw;background:#693b71;}
+.repair-stands-vip::after {content:"VIP";}
+.repair-fitness-shell,.repair-locker-room,.repair-medical-room {left:3%;bottom:5%;width:14%;height:11%;border-top:2cqh solid #ae542e;background:linear-gradient(90deg,#efc587 30%,#663b2b 30% 70%,#f5d68e 70%);}
+.repair-fitness-equipment {left:5%;bottom:9%;width:10%;height:4%;background:repeating-linear-gradient(90deg,#193749 0 15%,#b4d6df 15% 24%);border:0;}
+.repair-locker-room {left:17%;width:9%;background:repeating-linear-gradient(90deg,#f5dbab 0 24%,#417f87 24% 48%);}
+.repair-medical-room {left:26%;width:9%;background:white;color:#da3e2d;}
+.repair-medical-room::after {content:"+";font-size:4cqh;}
+.repair-campus-gate {right:7%;bottom:3%;width:17%;height:10%;border-radius:50% 50% 0 0;border:1cqh solid #ffe0a2;border-bottom:none;background:repeating-linear-gradient(90deg,#244445 0 5%,transparent 5% 13%);}
+.repair-training-pitch {right:26%;bottom:2%;width:13%;height:8%;border-color:#fff;background:linear-gradient(90deg,#559a44 48%,#fff 48% 52%,#559a44 52%);transform:skew(-20deg);}
+.repair-floodlight-bases,.repair-floodlights {left:56%;top:21%;width:1%;height:23%;background:#425666;border:0;box-shadow:38cqw 0 #425666;}
+.repair-floodlights {left:53%;height:4%;width:7%;background:repeating-linear-gradient(90deg,#ffffbe 0 19%,#426075 19% 25%);box-shadow:0 0 3cqh #fff998,38cqw 0 #fffec7,38cqw 0 3cqh #fff998;}
+@media(max-width:700px) {
+ #footballCampusVisual {
+  background-image:url("assets/academy-portrait-old.png");
+  --finished:url("assets/academy-portrait.png");--scene-size:100% 100%;
+  --building:polygon(0 12%,13% 12%,13% 3%,31% 3%,31% 12%,56% 12%,56% 32%,0 39%);
+  --base:polygon(0 35%,56% 29%,56% 33%,0 40%);
+  --roof:polygon(0 12%,13% 12%,13% 3%,31% 3%,31% 12%,57% 12%,57% 24%,0 20%);
+  --stand:polygon(58% 18%,100% 20%,100% 44%,58% 34%);
+  --stand-top:polygon(58% 18%,100% 20%,100% 30%,58% 24%);
+  --seats:polygon(59% 24%,100% 29%,100% 40%,59% 32%);
+  --garden:polygon(0 28%,55% 28%,55% 33%,0 42%);
+  --pitch:polygon(0 41%,52% 32%,100% 43%,100% 67%,38% 87%,0 72%);
+  --goal:polygon(5% 37%,26% 35%,26% 47%,5% 47%,5% 37%,75% 63%,100% 61%,100% 73%,75% 76%,75% 63%);
+  --flag-x:31%;--flag-y:5%;--sign-x:35%;--sign-y:22%;
+ }
+ #footballCampusVisual .repair-clubhouse-walls {mask-image:linear-gradient(transparent 19%,black 24%);}
+ #footballCampusVisual .repair-stands-vip {top:23%;}
+ .renovation-header {display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 8px;padding:7px 10px;}
+ .renovation-header h2 {font-size:clamp(15px,4.7vw,21px);}
+ .renovation-header .campus-kicker {font-size:9px;}
+ #renovationLevelValue {grid-column:3;grid-row:1;min-width:0;padding:3px 8px;font-size:12px;}
+ #renovationExit {grid-column:3;grid-row:2;min-height:33px;font-size:12px;padding:5px 10px;}
+ .renovation-header > div,.renovation-header .campus-back-button {grid-row:1/3;}
+}

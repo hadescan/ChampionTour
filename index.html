@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173f61">
   <title>Champion Tour — Futbol Birleştirme Prototipi</title>
   <link rel="stylesheet" href="style.css?v=cozy-reference-3">
-  <link rel="stylesheet" href="cozy-academy-production.css?v=cozy-reference-15">
+  <link rel="stylesheet" href="cozy-academy-production.css?v=repairs-1">
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -113,7 +113,7 @@
 
     <section class="item-info-panel is-visible is-empty" id="itemInfoPanel" aria-live="polite" aria-hidden="false">
       <button class="storage-button" id="storageButton" type="button" aria-label="Depoyu aç">
-        <img data-ui-icon="storage" alt="" aria-hidden="true">
+        <img src="assets/icons/academy-chest.svg" alt="" aria-hidden="true">
         <span id="storageCount">0/8</span>
       </button>
       <div class="item-info-icon-wrap">
@@ -144,7 +144,7 @@
       </button>
       <button class="item-info-button" id="itemInfoButton" type="button" aria-label="Detaylı bilgiyi aç" hidden>i</button>
       <button class="sell-button" id="sellButton" type="button" aria-label="Seçili ürünü sat" disabled>
-        <img data-ui-icon="sell" alt="" aria-hidden="true">
+        <img src="assets/icons/academy-sale.svg" alt="" aria-hidden="true">
         <span>+2</span>
       </button>
     </section>
@@ -212,6 +212,7 @@
           <p id="footballRenovationSubtitle">Eski tesisi adım adım şampiyonların akademisine dönüştür.</p>
         </div>
         <strong class="renovation-level" id="renovationLevelValue">1 / 30</strong>
+        <button type="button" class="campus-close-button" id="renovationExit">Oyuna dön</button>
       </header>
 
       <div class="football-campus-visual" id="footballCampusVisual" data-stage="1" aria-label="Football Academy yenileme görünümü">
@@ -248,14 +249,14 @@
     </section>
   </div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/game-data.js?v=mastery-depth-2"></script>
+  <script src="js/i18n.js?v=bottom1"></script>
+  <script src="js/game-data.js?v=repairs-1"></script>
   <script src="js/production-rules.js?v=producer-mastery-1"></script>
   <script src="js/producer-progression.js?v=mastery-guide-1"></script>
   <script src="js/progression.js?v=producer-mastery-1"></script>
   <script src="js/sports-content.js?v=sprint-8-4-multi-producer"></script>
   <script src="js/academy.js?v=sprint-8-4-multi-producer"></script>
   <script src="js/audio.js"></script>
-  <script src="script.js?v=mastery-depth-2"></script>
+  <script src="script.js?v=repairs-1"></script>
 </body>
 </html>
