@@ -59,6 +59,15 @@ def split_row(source_name: str, prefix: str, inset: float = .02) -> None:
     for index, level in enumerate(range(7, 13)):
         left = round(index * width / 6)
         right = round((index + 1) * width / 6)
+        # Art on these sheets is not spaced uniformly.
+        cuts = {
+            "hydration": (0,55,119,191,251,329,420),
+            "training": (0,66,135,202,275,345,420),
+            "trophy": (0,66,137,199,269,346,420),
+        }.get(prefix)
+        if cuts:
+            left, right = [round(x * width / 420) for x in cuts[index:index+2]]
+            inset = 0
         cell_width = right - left
         crop_x = round(cell_width * inset)
         crop_y = round(height * inset)
