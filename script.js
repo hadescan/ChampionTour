@@ -1315,16 +1315,25 @@
     document.getElementById('renovationActionDescription').textContent =
       renovation?.description || 'Yeni bir sipariş tamamlayarak akademi XP’si kazan.';
     actionButton.disabled = !renovation?.affordable;
+    const missing = renovation ? [
+      renovation.remainingCoins && renovation.remainingCoins + ' altın',
+      renovation.remainingXp && renovation.remainingXp + ' XP'
+    ].filter(Boolean).join(' ve ') : '';
     actionButton.innerHTML = renovation
-      ? `<span>Geliştirmeyi yap</span><small>` +
-        `XP ${academyState.totalXp}/${renovation.requiredTotalXp} • ` +
-        `🪙 ${Progression.getEconomy().coins}/${renovation.coinCost}</small>`
-      : '<span>Henüz hazır değil</span><small>Oyuna dön ve XP kazan</small>';
+      ? '<span>' + (missing ? missing + ' eksik' : 'Geliştirmeyi yap') + '</span>' +
+        '<small>Altın ' + Progression.getEconomy().coins + '/' + renovation.coinCost +
+        ' • XP ' + academyState.totalXp + '/' + renovation.requiredTotalXp + '</small>'
+      : '<span>Seviye atla</span><small>Siparişlerden XP kazan</small>';
+    if (missing) {
+      document.getElementById('renovationActionDescription').textContent =
+        'Geliştirme için ' + missing + '. Sipariş tamamlayarak kazanabilirsin.';
+    }
     actionButton.onclick = renovation
       ? () => {
           if (actionButton.disabled) return;
           const result = Academy.applyNextRenovation();
-          if (!result) return;
+          if (!result) { renderFootballRenovation(); return; }
+          renderEconomy();
           actionButton.disabled = true;
           drawRepairs(campusVisual, Academy.getState().appliedLevel);
           document.getElementById('footballCampusVisual').classList.add('is-renovating');
@@ -1348,11 +1357,26 @@
     else showCampusMap();
   }
 
+  let promptedStage = 0;
+  function promptReadyRenovation() {
+    const current = Academy.getState();
+    if (!current.nextRenovation?.affordable || promptedStage === current.appliedLevel) return;
+    promptedStage = current.appliedLevel;
+    window.setTimeout(() => {
+      const latest = Academy.getState();
+      if (latest.appliedLevel === current.appliedLevel && latest.nextRenovation?.affordable &&
+          document.getElementById('sportsCampusOverlay').hidden) openSportsCampus(true);
+    }, 320);
+  }
+
   function handleAcademyProgress(academyProgress) {
     renderAcademyWorld();
     renderPlayerProgression();
-    if (!academyProgress?.levelUps?.length) return;
-    window.setTimeout(() => openSportsCampus(false), 180);
+    const current = Academy.getState();
+    if (academyProgress?.levelUps?.length && !current.nextRenovation?.affordable) {
+      showToast('Seviye ' + current.level + '!');
+    }
+    promptReadyRenovation();
   }
 
   function renderEconomy() {
@@ -3449,9 +3473,7 @@
     renderAcademyWorld();
     renderEnergy();
     clearItemInfo();
-    if (Academy.getState().nextRenovation?.affordable) {
-      window.setTimeout(() => openSportsCampus(false), 320);
-    }
+    promptReadyRenovation();
     window.setInterval(() => {
       energyTick();
       Progression.tick(Date.now());
