@@ -162,13 +162,13 @@ window.ChampionTour.Progression = (function () {
     return ProducerProgression.getProducerState(producerId).normalOrderMaxLevel;
   }
 
-  function rollOrderLevel(maxLevel = accessibleMaxItemLevel()) {
+  function rollOrderLevel(maxLevel, minLevel) {
     const totalWeight = DATA.orders.levelWeights
-      .slice(1, maxLevel + 1)
+      .slice(minLevel, maxLevel + 1)
       .reduce((sum, weight) => sum + weight, 0);
     const roll = Math.random() * totalWeight;
     let cumulative = 0;
-    for (let level = 1; level <= maxLevel; level += 1) {
+    for (let level = minLevel; level <= maxLevel; level += 1) {
       cumulative += DATA.orders.levelWeights[level];
       if (roll <= cumulative) return level;
     }
@@ -212,7 +212,7 @@ window.ChampionTour.Progression = (function () {
       : Math.random() < .5 ? 2 : 1;
     const items = [];
     while (items.length < itemCount) {
-      const shouldMixChains = items.length > 0 && Math.random() < .55;
+      const shouldMixChains = items.length > 0;
       const chainId = items.length === 0 && activeChainIds().includes(preferredPrimaryChain)
         ? preferredPrimaryChain
         : selectBalancedChain(
@@ -223,15 +223,16 @@ window.ChampionTour.Progression = (function () {
         accessibleMaxItemLevel(chainId),
         Math.max(...chain.orderEligibleLevels)
       );
-      const difficultyCap = {
-        easy: Math.min(3, maxLevel),
-        medium: Math.min(5, maxLevel),
-        hard: maxLevel,
-        variable: maxLevel
-      }[difficulty] || maxLevel;
+      // Limit the second ingredient so one order never needs two long chains.
+      const [floor, cap] = items.length ? [1, 2] : {
+        easy: [1, 2],
+        medium: [2, 4],
+        hard: [4, maxLevel],
+        variable: [1, maxLevel]
+      }[difficulty];
       const candidate = {
         chainId,
-        level: rollOrderLevel(difficultyCap),
+        level: rollOrderLevel(Math.min(cap, maxLevel), Math.min(floor, maxLevel)),
         quantity: 1
       };
       if (!items.some(
@@ -256,16 +257,10 @@ window.ChampionTour.Progression = (function () {
         ? chainIds[orders.length % chainIds.length]
         : null;
       orders.push(createOrder(
-        0,
+        orders.length === 0 ? 1 : orders.length === 1 ? 2 : 0,
         preferredChain,
         DATA.orders.difficultyPattern[orders.length]
       ));
-    }
-    if (orders.length > 1 && !orders.some((order) => order.items.length > 1)) {
-      orders[1] = createOrder(2, chainIds[1 % chainIds.length], 'easy');
-    }
-    if (orders.length > 0 && !orders.some((order) => order.items.length === 1)) {
-      orders[0] = createOrder(1, chainIds[0], 'easy');
     }
     save();
   }
@@ -343,8 +338,11 @@ window.ChampionTour.Progression = (function () {
       rewards: { ...order.rewards },
       reputationProgress
     };
+    const others = orders.filter((_, index) => index !== slotIndex);
+    const requiredSize = others.every(o => o.items.length === 1) ? 2
+      : others.every(o => o.items.length === 2) ? 1 : 0;
     orders[slotIndex] = createOrder(
-      0,
+      requiredSize,
       null,
       DATA.orders.difficultyPattern[slotIndex]
     );

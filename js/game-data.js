@@ -266,7 +266,7 @@ window.ChampionTour.GameData = Object.freeze({
   }),
 
   testing: Object.freeze({
-    enabled: true,
+    enabled: false,
     bypassEnergy: false,
     infiniteEnergyInTest: true
   }),
