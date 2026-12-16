@@ -1427,12 +1427,15 @@
     );
   }
 
+  function requirementCount(order, requirement) {
+    const count = order.special ? totalItemCount : boardItemCount;
+    return count(requirement.chainId, requirement.level);
+  }
+
   function analyzeOrderReadiness(order) {
     const requirements = orderRequirements(order).map((requirement) => ({
       ...requirement,
-      available: order.special
-        ? totalItemCount(requirement.chainId, requirement.level)
-        : boardItemCount(requirement.chainId, requirement.level)
+      available: requirementCount(order, requirement)
     }));
     const availableItems = requirements.reduce(
       (total, requirement) =>
@@ -1482,7 +1485,12 @@
             candidate.chainId === chip.dataset.chainId &&
             candidate.level === Number(chip.dataset.level)
         );
-        const itemReady = Boolean(requirement?.available);
+        const itemReady = Boolean(requirement && requirement.available >= requirement.quantity);
+        const name = chip.querySelector('img').alt;
+        chip.tabIndex = itemReady ? -1 : 0;
+        chip.style.cursor = itemReady ? 'default' : 'pointer';
+        chip.setAttribute('aria-disabled', String(itemReady));
+        chip.setAttribute('aria-label', itemReady ? name + ' hazır' : name + ' detayını aç');
         chip.classList.toggle(
           'item-partial',
           readiness.partial && !readiness.full && itemReady
@@ -1717,6 +1725,7 @@
       const openRequirementDetail = (event) => {
         event.preventDefault();
         event.stopPropagation();
+        if (requirementCount(order, requirement) >= requirement.quantity) return;
         const producerId = DATA.chains[requirement.chainId].producerId;
         selectedInfo = {
           type: 'order-item',
