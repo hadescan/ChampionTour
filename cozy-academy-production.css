@@ -2134,3 +2134,21 @@ html body, html body *, html body *::before, html body *::after {
 }
 .game-header #energyTimer {font-size:10px;color:#fff3ae;line-height:1;text-shadow:0 1px 1px #123;}
 .game-header .energy-content:has(#energyTimerRow:not([hidden])) #energyValue {font-size:13px;line-height:1;}
+
+/* Campus navigation and renovation summary */
+main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) minmax(0,1.02fr) minmax(0,.95fr) 36px;}
+#homeButton {display:grid;place-items:center;width:36px;height:36px;padding:2px;cursor:pointer;
+  border-radius:13px;border:2px solid #ffe28c;background:linear-gradient(#41b9ad,#126177);
+  box-shadow:inset 0 2px #ffffff66,0 3px #744622;}
+#homeButton svg {width:27px;height:27px;filter:drop-shadow(0 1px 1px #523b22);}
+#homeButton:active {translate:0 2px;}
+#campusProgressText {display:grid;gap:3px;line-height:1.15;color:#1f4958;}
+#campusProgressText span {font-size:.86em;color:#366f5c;}
+#campusCloseButton {white-space:nowrap;flex:none;}
+.campus-academy-card[data-academy-id="football"] .campus-card-progress {display:block;bottom:5px;height:6px;background:#dfcca1;}
+@media(max-width:480px){
+  .campus-screen-footer {gap:6px;padding:10px;}
+  #campusProgressText {font-size:12px;}
+  #campusCloseButton {font-size:13px;padding:9px 12px;}
+  .game-header .level-copy #xpValue {font-size:clamp(10px,3vw,13px);}
+}

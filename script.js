@@ -1193,9 +1193,20 @@
     const grid = document.getElementById('campusAcademyGrid');
     const closeButton = document.getElementById('campusCloseButton');
     document.getElementById('campusLevelValue').textContent = String(academyState.level);
-    document.getElementById('campusProgressText').textContent = academyState.completed
-      ? 'Football Academy tamamlandı • Basketball Academy açıldı'
-      : `Football Academy • ${academyState.appliedLevel} / ${academyState.maxLevel}`;
+    const done = academyState.appliedLevel - 1;
+    const total = academyState.maxLevel - 1;
+    const next = Academy.FOOTBALL_RENOVATIONS[done];
+    const status = academyState.nextRenovation;
+    const progress = document.getElementById('campusProgressText');
+    progress.replaceChildren();
+    const summary = document.createElement('strong');
+    summary.textContent = done + '/' + total + ' geliştirme tamamlandı';
+    const detail = document.createElement('span');
+    detail.textContent = !next ? 'Futbol Akademisi tamamlandı' :
+      status?.affordable ? 'Geliştirme hazır!' :
+      status ? [status.remainingCoins && status.remainingCoins + ' altın', status.remainingXp && status.remainingXp + ' XP'].filter(Boolean).join(' ve ') + ' eksik' :
+      'Sonraki seviye için ' + (academyState.xpToNext - academyState.xp) + ' XP';
+    progress.append(summary, detail);
     closeButton.hidden = false;
     grid.innerHTML = '';
 
@@ -1213,7 +1224,7 @@
         `<span class="campus-academy-copy">` +
           `<small>${academy.status === 'completed' ? 'TAMAMLANDI' : academy.status === 'active' ? 'AKTİF AKADEMİ' : academy.status === 'available' ? 'YENİ AKADEMİ' : 'KİLİTLİ'}</small>` +
           `<strong>${academy.name}</strong>` +
-          `<span>${academy.description}</span>` +
+          `<span>${academy.id === 'football' ? (next ? 'Sırada ' + next.title.toLocaleLowerCase('tr-TR') : 'Tüm tesisler yenilendi') : academy.description}</span>` +
         `</span>` +
         `<span class="campus-card-status" aria-hidden="true">${academy.status === 'completed' ? '✓' : academy.status === 'locked' ? '🔒' : '›'}</span>` +
         (academy.id === 'football'
@@ -1369,12 +1380,23 @@
     }, 320);
   }
 
+  function awardAcademyXp(amount) {
+    const progress = Academy.addXp(amount);
+    if (progress.levelUps.length) {
+      state.energy = MAX_ENERGY;
+      state.nextEnergyAt = null;
+      saveEnergy();
+      renderEnergy();
+    }
+    return progress;
+  }
+
   function handleAcademyProgress(academyProgress) {
     renderAcademyWorld();
     renderPlayerProgression();
     const current = Academy.getState();
-    if (academyProgress?.levelUps?.length && !current.nextRenovation?.affordable) {
-      showToast('Seviye ' + current.level + '!');
+    if (academyProgress?.levelUps?.length) {
+      showToast('Seviye ' + current.level + ' • Enerjin doldu!');
     }
     promptReadyRenovation();
   }
@@ -1637,7 +1659,7 @@
     saveBoardState();
     renderStorage();
     renderEconomy();
-    const academyProgress = Academy.addXp(completed.rewards.xp);
+    const academyProgress = awardAcademyXp(completed.rewards.xp);
     document.getElementById('reputationValue').textContent =
       String(completed.reputationProgress.reputation);
     playReputationUpgrades(completed.reputationProgress);
@@ -2203,7 +2225,7 @@
       showToast(window.t('orders.wrong_item'));
       return false;
     }
-    const academyProgress = Academy.addXp(completed.rewards.xp);
+    const academyProgress = awardAcademyXp(completed.rewards.xp);
     document.getElementById('reputationValue').textContent =
       String(completed.reputationProgress.reputation);
     playReputationUpgrades(completed.reputationProgress);
@@ -3424,6 +3446,7 @@
       closeSportsCampus
     );
     const campusEntry = document.querySelector('.player-level-card');
+    document.getElementById('homeButton').addEventListener('click', () => openSportsCampus(false));
     campusEntry.title = 'Spor Kampüsü';
     campusEntry.tabIndex = 0;
     campusEntry.setAttribute('role','button');

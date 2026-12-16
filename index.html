@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173f61">
   <title>Champion Tour — Futbol Birleştirme Prototipi</title>
   <link rel="stylesheet" href="style.css?v=cozy-reference-3">
-  <link rel="stylesheet" href="cozy-academy-production.css?v=bubble-fit-1">
+  <link rel="stylesheet" href="cozy-academy-production.css?v=home-1">
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -89,6 +89,9 @@
       </section>
       <button type="button" class="campus-hud-button" id="campusHudButton" aria-label="Akademi Rehberini aç">
         <img data-ui-icon="menu" alt="" aria-hidden="true">
+      </button>
+      <button id="homeButton" type="button" aria-label="Ana ekran" title="Ana ekran">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff2ba" stroke="#754527" stroke-width="1.5" d="M5 14v14h22V14L16 5Z"/><path fill="#ff9053" stroke="#713b20" stroke-width="1.6" stroke-linejoin="round" d="M1 15 16 2l15 13-3 4L16 9 4 19Z"/><path fill="#14657a" d="M12 28V18q4-4 8 0v10Z"/><circle cx="18" cy="23" r="1" fill="#ffe99b"/></svg>
       </button>
       <span id="eventValue" hidden>0</span>
     </header>
@@ -192,14 +195,14 @@
           <p>Akademilerini yenile, geleceğin şampiyonlarını yetiştir.</p>
         </div>
         <div class="campus-level-chip">
-          <small>KAMPÜS SEVİYESİ</small>
+          <small>OYUNCU SEVİYESİ</small>
           <strong id="campusLevelValue">1</strong>
         </div>
       </header>
       <div class="campus-map" id="campusAcademyGrid" aria-label="Spor akademileri"></div>
       <footer class="campus-screen-footer">
         <span id="campusProgressText">Football Academy yenileniyor</span>
-        <button type="button" class="campus-close-button" id="campusCloseButton">Oyuna dön</button>
+        <button type="button" class="campus-close-button" id="campusCloseButton">Oyuna devam et</button>
       </footer>
     </section>
 
@@ -257,6 +260,6 @@
   <script src="js/sports-content.js?v=sprint-8-4-multi-producer"></script>
   <script src="js/academy.js?v=sprint-8-4-multi-producer"></script>
   <script src="js/audio.js"></script>
-  <script src="script.js?v=upgrade-2"></script>
+  <script src="script.js?v=home-1"></script>
 </body>
 </html>
