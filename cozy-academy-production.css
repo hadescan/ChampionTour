@@ -2152,3 +2152,6 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
   #campusCloseButton {font-size:13px;padding:9px 12px;}
   .game-header .level-copy #xpValue {font-size:clamp(10px,3vw,13px);}
 }
+
+#board .cell .producer-image[src*="assets/kit-"] {scale:.96;object-fit:contain;}
+.order-item-chip img[src*="assets/kit-"] {object-fit:contain;--art-fit:.91;}

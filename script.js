@@ -102,12 +102,22 @@
   let lastSale = null;
   let specialOrderCheckScheduled = false;
 
+  const kitArt = Object.freeze({
+    footballs: 'football', equipment: 'hydration', training: 'training', trophies: 'trophy'
+  });
+
   function itemSource(chainId, level) {
+    if (kitArt[chainId] && level >= 1 && level <= 3) {
+      return 'assets/kit-' + kitArt[chainId] + '-' + level + '.png';
+    }
     return DATA.chains[chainId]?.assets[level] || DATA.chains.footballs.assets[level];
   }
 
   function producerSource(producerId = 'ball_basket') {
-    return Progression.getProducerState(producerId).artwork ||
+    const artwork = Progression.getProducerState(producerId).artwork;
+    const kit = kitArt[DATA.producers[producerId]?.chainId];
+    if (kit && artwork === DATA.producers[producerId].artwork) return 'assets/kit-' + kit + '-0.png';
+    return artwork ||
       DATA.producers[producerId]?.artwork ||
       DATA.producers.ball_basket.artwork;
   }
@@ -770,7 +780,7 @@
       const producer = Progression.getProducerState(producerId);
       const retirement = ProducerProgression.retirementStatus(producerId);
       return `<article class="guide-producer-card">` +
-        `<img src="${producer.artwork}" alt="">` +
+        `<img src="${producerSource(producerId)}" alt="">` +
         `<div><small>${DATA.chains[producer.chainId].name}</small>` +
         `<strong>${producer.name} • Sv.${producer.level}</strong>` +
         `<span>Sınırsız üretim • Sipariş üst sınırı Sv.${producer.normalOrderMaxLevel}</span>` +
