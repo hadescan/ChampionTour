@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="g" x2=".35" y2="1"><stop stop-color="#fff7b9"/><stop offset=".5" stop-color="#ffd439"/><stop offset="1" stop-color="#ee8316"/></linearGradient>
+<g id="coin" stroke="#90401c" stroke-width="2"><rect x="4" y="16" width="34" height="12" rx="6" fill="#ee8a1b"/><ellipse cx="21" cy="16" rx="17" ry="6.5" fill="url(#g)"/><path stroke="#ffea77" d="M11 22v3m6-2v4m6-4v4"/></g>
+</defs>
+<ellipse cx="32" cy="55" rx="29" ry="5" opacity=".32" fill="#732d16"/>
+<use href="#coin" y="27"/><use href="#coin" y="18"/><use href="#coin" y="9"/><use href="#coin"/>
+<circle cx="40" cy="37" r="20" fill="url(#g)" stroke="#853718" stroke-width="2.6"/>
+<circle cx="40" cy="37" r="15" fill="#f49a1e" stroke="#ffe378" stroke-width="2.5"/>
+<path fill="url(#g)" stroke="#ab5618" stroke-width="1.5" stroke-linejoin="round" d="M40 24L44 32L53 33L46 40L48 49L40 44L32 49L34 40L27 33L36 32Z"/>
+<path d="M24 30Q29 19 41 19" fill="none" stroke="#fffde2" stroke-width="3" stroke-linecap="round"/>
+<path fill="#fffdea" stroke="#ec9918" d="M50 1L53 10L62 13L53 16L50 25L47 16L38 13L47 10Z"/>
+</svg>

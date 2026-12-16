@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffbe61"/><stop offset=".45" stop-color="#c7672e"/><stop offset="1" stop-color="#733222"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff7ad"/><stop offset=".48" stop-color="#ffca39"/><stop offset="1" stop-color="#e57713"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="56" rx="27" ry="5" fill="#143746" opacity=".42"/>
+<g stroke="#582f2b" stroke-width="2.5" stroke-linejoin="round">
+<path fill="url(#wood)" d="M6 28Q4 8 18 8H46Q60 8 58 28L56 51Q56 56 50 56H14Q8 56 8 51Z"/>
+<path d="M7 21H57M9 43H55" stroke="#88391e"/>
+<path fill="url(#gold)" d="M10 29Q9 12 17 8H24Q18 13 18 29V54H10ZM54 29Q55 12 47 8H40Q46 13 46 29V54H54Z"/>
+<rect x="4" y="25" width="56" height="9" rx="3" fill="url(#gold)"/>
+<rect x="8" y="50" width="48" height="6" rx="3" fill="url(#gold)"/>
+<path fill="url(#gold)" d="M23 27H41V38Q40 44 32 46Q24 44 23 38Z"/>
+</g>
+<path fill="#593224" d="M30 36a3.6 3.6 0 1 1 4 0l1 5h-6Z"/>
+<path d="M23 12H40M8 28H19M26 30H38" stroke="#fffcd5" stroke-width="2.5" stroke-linecap="round"/>
+<path fill="#fffada" d="M49 1L51 9L58 11L51 13L49 20L47 13L40 11L47 9Z"/>
+</svg>
