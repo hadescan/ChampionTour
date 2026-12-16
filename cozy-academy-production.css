@@ -1991,7 +1991,27 @@ html body, html body *, html body *::before, html body *::after {
 .board .cell .ball {width:100%;height:100%;min-width:0;min-height:0;scale:calc(var(--art-fit,1.14) * .81);transform:none;}
 .board .cell img.ball[src*="/board-coin.svg"] {scale:.84;filter:drop-shadow(0 1px 1px #7e46194d);}
 .board .cell .producer-image {width:100%;height:100%;min-width:0;min-height:0;scale:1.03;transform:none;}
-.board .cell .merge-bubble {max-width:100%;max-height:100%;}
+/* Bonus artwork must never size a grid track or paint over other slots. */
+#board .cell.bubble-cell {overflow:hidden;isolation:isolate;}
+#board .cell .merge-bubble {
+  position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;
+  box-sizing:border-box;margin:0;padding:0;border:0;border-radius:inherit;
+  background:radial-gradient(circle at 50% 50%,#e2fffe77 46%,#80c9efaa 60%,#fff 65%,transparent 69%);
+  overflow:hidden;contain:strict;cursor:pointer;z-index:4;
+}
+#board .merge-bubble > img {
+  position:absolute;inset:12%;width:76%;height:76%;max-width:76%;max-height:76%;
+  object-fit:contain;pointer-events:none;-webkit-user-drag:none;
+}
+#board .merge-bubble :is(.bubble-cost,.bubble-time) {
+  position:absolute;pointer-events:none;white-space:nowrap;
+  font-size:clamp(9px,2.5vw,11px);font-weight:700;line-height:1.15;
+  padding:1px 3px;border-radius:8px;color:white;background:#205368;
+}
+#board .merge-bubble .bubble-cost {top:0;left:0;background:#833886;color:#ffefff;}
+#board .merge-bubble .bubble-time {bottom:0;right:0;}
+#board .merge-bubble .bubble-time::after {content:"s";}
+#board .cell > img {max-width:100%;max-height:100%;object-fit:contain;}
 
 #board .cell.drag-target {transform:none;outline:3px solid #48ab76;outline-offset:-3px;}
 #board .cell.drag-source :is(.ball-wrap,.producer-wrap) {opacity:.28;}
