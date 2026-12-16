@@ -320,10 +320,10 @@ window.ChampionTour.GameData = Object.freeze({
     level4Reward: 100,
     assets: Object.freeze([
       null,
-      'assets/CozyAcademy/Full/UI/coin.png',
-      'assets/CozyAcademy/Full/UI/coin.png',
-      'assets/CozyAcademy/Full/UI/coin.png',
-      'assets/CozyAcademy/Full/UI/coin.png'
+      'assets/CozyAcademy/Full/UI/board-coin.svg',
+      'assets/CozyAcademy/Full/UI/board-coin.svg',
+      'assets/CozyAcademy/Full/UI/board-coin.svg',
+      'assets/CozyAcademy/Full/UI/board-coin.svg'
     ])
   }),
 
