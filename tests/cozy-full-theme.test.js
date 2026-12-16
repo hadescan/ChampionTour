@@ -16,12 +16,12 @@ const fullRoot = 'assets/CozyAcademy/Full/';
 
 Object.values(data.uiIcons).forEach((asset) => {
   assert.ok(asset.startsWith(fullRoot), `UI icon is outside Cozy Academy: ${asset}`);
-  assert.ok(fs.existsSync(path.join(root, asset)), `Missing UI icon: ${asset}`);
+  assert.ok(fs.existsSync(path.join(root, asset.split('?')[0])), `Missing UI icon: ${asset}`);
 });
 
 Object.values(data.customers).forEach((asset) => {
   assert.ok(asset.startsWith(fullRoot), `Customer is outside Cozy Academy: ${asset}`);
-  assert.ok(fs.existsSync(path.join(root, asset)), `Missing customer: ${asset}`);
+  assert.ok(fs.existsSync(path.join(root, asset.split('?')[0])), `Missing customer: ${asset}`);
 });
 
 for (const chain of Object.values(data.chains)) {
@@ -30,7 +30,9 @@ for (const chain of Object.values(data.chains)) {
       asset.includes('/CozyAcademy/'),
       `Active item is outside Cozy Academy: ${asset}`
     );
-    assert.ok(fs.existsSync(path.join(root, asset)), `Missing item: ${asset}`);
+    const image = path.join(root, asset.split('?')[0]);
+    assert.ok(fs.existsSync(image), `Missing item: ${asset}`);
+    assert.ok(fs.statSync(image).size > 0, "Empty item: " + asset);
   });
 }
 
