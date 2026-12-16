@@ -2107,3 +2107,10 @@ html body, html body *, html body *::before, html body *::after {
   html {overflow-y:auto;}
   body {overflow:visible;}
 }
+
+.game-header #energyTimerRow:not([hidden]) {
+  display:flex; align-items:center; justify-content:center;
+  position:static; height:11px; margin:0; line-height:1;
+}
+.game-header #energyTimer {font-size:10px;color:#fff3ae;line-height:1;text-shadow:0 1px 1px #123;}
+.game-header .energy-content:has(#energyTimerRow:not([hidden])) #energyValue {font-size:13px;line-height:1;}

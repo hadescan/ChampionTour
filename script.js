@@ -202,6 +202,7 @@
       return true;
     }
 
+    updateRegeneration(Date.now());
     if (state.energy < amount) return false;
 
     const wasFull = state.energy === MAX_ENERGY;
@@ -1127,7 +1128,7 @@
       const item = state.cells[index];
       if (item?.type !== 'producer') return;
       const energyReady =
-        TESTING_MODE.infiniteEnergyInTest ||
+        (TESTING_MODE.enabled && (TESTING_MODE.infiniteEnergyInTest || TESTING_MODE.bypassEnergy)) ||
         state.energy >= state.selectedProductionEnergy;
       producerCell.classList.toggle('ready', energyReady);
     });
