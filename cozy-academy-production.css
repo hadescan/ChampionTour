@@ -2090,3 +2090,20 @@ html body, html body *, html body *::before, html body *::after {
  #renovationExit {grid-column:3;grid-row:2;min-height:33px;font-size:12px;padding:5px 10px;}
  .renovation-header > div,.renovation-header .campus-back-button {grid-row:1/3;}
 }
+
+/* Preserve space for nine rows below the fixed order and inventory panels. */
+@media (max-height:799px) {
+  main.game {
+    --game-scale:.95;
+    zoom:var(--game-scale);
+    --play-height:max(710px,calc(100dvh / var(--game-scale)));
+    height:var(--play-height);min-height:var(--play-height);max-height:var(--play-height);
+    width:min(calc(100vw / var(--game-scale)),430px,calc(var(--play-height) * .8 - 227px)) !important;
+  }
+}
+@media (max-height:719px) {main.game {--game-scale:.88;}}
+@media (max-height:639px) {main.game {--game-scale:.79;}}
+@media (max-height:561px) {
+  html {overflow-y:auto;}
+  body {overflow:visible;}
+}
