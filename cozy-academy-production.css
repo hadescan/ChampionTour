@@ -1982,8 +1982,8 @@ html body, html body *, html body *::before, html body *::after {
 }
 
 /* Keep both the image and its animated shadow within the playable slot. */
-.board .cell .ball-wrap, .board .cell.item-selected .ball-wrap,
-.board .cell .producer-wrap, .board .cell.item-selected .producer-wrap {
+/* Keep the same origin during hover, selection, dragging and merge effects. */
+#board .cell :is(.ball-wrap,.producer-wrap) {
   width:100%;height:100%;inset:0;transform:none;
   display:grid;place-items:center;grid-template:100% / 100%;
   overflow:clip;border-radius:inherit;animation:none;pointer-events:none;
@@ -1992,6 +1992,17 @@ html body, html body *, html body *::before, html body *::after {
 .board .cell img.ball[src*="/board-coin.svg"] {scale:.84;filter:drop-shadow(0 1px 1px #7e46194d);}
 .board .cell .producer-image {width:100%;height:100%;min-width:0;min-height:0;scale:1.03;transform:none;}
 .board .cell .merge-bubble {max-width:100%;max-height:100%;}
+
+#board .cell.drag-target {transform:none;outline:3px solid #48ab76;outline-offset:-3px;}
+#board .cell.drag-source :is(.ball-wrap,.producer-wrap) {opacity:.28;}
+#board .cell.merge-away .ball-wrap, #board .cell .ball-wrap.merge-echo {opacity:0;}
+@media (hover:hover) and (pointer:fine) {
+  #board .cell.occupied:not(.drag-source):hover {filter:brightness(1.06);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #board .cell.merge-pop .ball-wrap:not(.merge-echo) .ball {animation:ct-merge-in 220ms ease-out;}
+  @keyframes ct-merge-in {from {transform:scale(.72);opacity:.55;} to {transform:scale(1);opacity:1;}}
+}
 
 /* Renovation layers share one coordinate system with the background. */
 #renovationExit {flex:none;white-space:nowrap;min-height:40px;padding:9px 18px;font-size:15px;}

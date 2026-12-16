@@ -989,6 +989,7 @@
     const cell = cellElements[index];
     const item = state.cells[index];
     cell.className = 'cell';
+    delete cell.dataset.producerId;
     cell.innerHTML = '';
 
     if (!item) {
@@ -2661,7 +2662,7 @@
   }
 
   function beginProducerPointer(event) {
-    if (state.producerPointer || state.drag || event.button > 0) return;
+    if (state.producerPointer || state.drag || event.button > 0 || event.isPrimary === false) return;
     event.preventDefault();
     event.stopPropagation();
     state.producerPointer = {
@@ -2714,7 +2715,7 @@
         pointer.target &&
         Number(pointer.target.dataset.index) !== pointer.producerIndex
       ) {
-        pointer.target.classList.add('drag-target');
+        pointer.target.classList.add(cellBusy(Number(pointer.target.dataset.index)) ? 'invalid-target' : 'drag-target');
       }
     }
   }
@@ -2753,7 +2754,9 @@
       if (wasSelectedForProduction) activateProducer(producerIndex);
       return;
     }
-    if (targetIndex === producerIndex || targetIndex < 0) return;
+    if (targetIndex === producerIndex || targetIndex < 0 || cellBusy(targetIndex)) return;
+    if (selectedCellIndex === producerIndex) selectedCellIndex = targetIndex;
+    else if (selectedCellIndex === targetIndex) selectedCellIndex = producerIndex;
     const targetItem = state.cells[targetIndex];
     state.cells[targetIndex] = state.cells[producerIndex];
     state.cells[producerIndex] = targetItem;
@@ -2770,7 +2773,18 @@
     finishProducerPointer();
   }
 
+  function cellBusy(index) {
+    return pendingSpawnTargets.has(index) || cellElements[index].classList.contains('merge-resolving');
+  }
+
+  window.addEventListener('blur', () => {
+    if (state.drag) finishPointer(true);
+    if (state.producerPointer) finishProducerPointer();
+  });
+
   function beginPointer(event) {
+    if (state.drag || state.producerPointer || event.button > 0 || event.isPrimary === false) return;
+    if (cellBusy(Number(event.currentTarget.dataset.index))) return;
     const source = event.currentTarget;
     const fromIndex = Number(source.dataset.index);
     const item = state.cells[fromIndex];
@@ -2795,6 +2809,7 @@
 
     event.preventDefault();
     state.drag = {
+      pointerId: event.pointerId,
       fromIndex,
       item,
       startX: event.clientX,
@@ -2842,7 +2857,7 @@
   }
 
   function movePointer(event) {
-    if (!state.drag) return;
+    if (!state.drag || event.pointerId !== state.drag.pointerId) return;
 
     const distance = Math.hypot(
       event.clientX - state.drag.startX,
@@ -2907,7 +2922,7 @@
   }
 
   function endPointer(event) {
-    if (!state.drag) return;
+    if (!state.drag || event.pointerId !== state.drag.pointerId) return;
 
     const fromIndex = state.drag.fromIndex;
     const item = state.drag.item;
@@ -2964,7 +2979,7 @@
       return;
     }
 
-    if (toIndex !== fromIndex) dropItem(fromIndex, toIndex);
+    if (toIndex !== fromIndex && !cellBusy(toIndex)) dropItem(fromIndex, toIndex);
   }
 
   function handleItemTap(index, item) {
@@ -3016,7 +3031,8 @@
     return true;
   }
 
-  function cancelPointer() {
+  function cancelPointer(event) {
+    if (event.pointerId !== state.drag?.pointerId) return;
     finishPointer(true);
   }
 
@@ -3097,6 +3113,7 @@
       const shiftX = deltaX / distance * 6;
       const shiftY = deltaY / distance * 6;
       const targetEcho = toCell.querySelector('.ball-wrap').cloneNode(true);
+      targetEcho.setAttribute('aria-hidden', 'true');
 
       fromCell.style.setProperty('--merge-shift-x', `${shiftX}px`);
       fromCell.style.setProperty('--merge-shift-y', `${shiftY}px`);
@@ -3132,7 +3149,7 @@
         renderCell(toIndex, 'merge-pop');
         playMergeSparks(cellElements[toIndex]);
         GameAudio.play('merge');
-        if (from.type === 'ball' && selectedItemLevel === from.level) {
+        if (from.type === 'ball' && selectedCellIndex === toIndex && selectedItemLevel === from.level) {
           showItemInfo(nextLevel, toIndex, from.chainId);
         }
         if (from.type === 'ball') maybeCreateBubble(from.chainId, nextLevel);
