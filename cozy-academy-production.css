@@ -2089,17 +2089,23 @@ html body, html body *, html body *::before, html body *::after {
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
 }
-/* The socket at (12,158) sits on the right roof ridge in each painting. */
+/* Register the painted mast foot to the ridge, including transparent margins. */
 .repair-part.repair-clubhouse-flag {
   inset:auto;
   left:var(--flag-x);top:var(--flag-base);
-  width:7.8%;height:21%;
-  transform:translate(-8%,-98.75%);
+  width:6.6%;height:18%;
+  transform:translate(-10.9%,-96.3%);
   z-index:1;
-  background:transparent url("academy-flag.svg") center/100% 100% no-repeat;
+  background:transparent url("academy-pennant.png") center/100% 100% no-repeat;
+  filter:blur(.075cqh);
+}
+.repair-part.repair-clubhouse-flag::after {
+  content:"";position:absolute;left:5%;bottom:1%;width:22%;height:5%;
+  background:radial-gradient(ellipse at 34% 50%,#48231dcc,transparent 68%);
+  transform:rotate(12deg);
 }
 @media (max-width:700px) {
-  #footballCampusVisual .repair-clubhouse-flag {width:14%;height:11.5%}
+  #footballCampusVisual .repair-clubhouse-flag {width:13.5%;height:10.5%}
 }
 .repair-stands-vip {right:5%;top:31%;padding:.5cqh 1cqw;background:#693b71;}
 .repair-stands-vip::after {content:"VIP";}
