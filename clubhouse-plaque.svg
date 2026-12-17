@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 112" role="img" aria-labelledby="name">
+  <title id="name">Champion Tour</title>
+  <defs>
+    <linearGradient id="brass" x2=".15" y2="1">
+      <stop stop-color="#ffe6a0"/><stop offset=".28" stop-color="#d5984b"/>
+      <stop offset=".59" stop-color="#976131"/><stop offset="1" stop-color="#e6af60"/>
+    </linearGradient>
+    <linearGradient id="walnut" x2="0" y2="1">
+      <stop stop-color="#402015"/><stop offset=".42" stop-color="#67391e"/>
+      <stop offset="1" stop-color="#3d2015"/>
+    </linearGradient>
+    <path id="panel" d="M5 35Q20 35 22 22Q250 -12 478 22Q480 35 495 35V91Q482 91 478 102H22Q18 91 5 91Z"/>
+  </defs>
+  <use href="#panel" y="5" fill="#402113" stroke="#422214" stroke-width="6"/>
+  <use href="#panel" fill="url(#brass)" stroke="#643716" stroke-width="5"/>
+  <path d="M14 42Q26 40 29 29Q250 -2 471 29Q474 40 486 42V84Q477 85 472 94H28Q23 85 14 84Z" fill="url(#walnut)" stroke="#774619" stroke-width="3"/>
+  <path d="M46 35Q250 8 454 35" fill="none" stroke="#e3ac5c" stroke-width="2.5"/>
+  <g fill="url(#brass)" stroke="#301809" stroke-width="2">
+    <circle cx="29" cy="63" r="6"/><circle cx="471" cy="63" r="6"/>
+  </g>
+  <text x="46" y="82" font-family="Georgia,Times New Roman,serif" font-size="55" font-weight="bold" fill="#ffdf95" stroke="#2d170a" stroke-width="4" paint-order="stroke" textLength="408" lengthAdjust="spacingAndGlyphs">CHAMPION TOUR</text>
+</svg>
