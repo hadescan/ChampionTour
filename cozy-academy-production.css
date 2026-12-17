@@ -2323,3 +2323,25 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
 }
 .campus-academy-art .pitch-score {border-width:1px;font-size:2cqw}
 .game-header .level-copy #xpValue[data-max] {font-size:10px;letter-spacing:0}
+
+@media(min-width:701px){
+  /* Anchor the eaves to the two stone end posts. The rear row is narrower. */
+  #footballCampusVisual .repair-stands-roof {
+    left:69.65%;top:33.3%;width:24.45%;height:15.1%;
+    --slope:4.9deg;
+    background:
+      linear-gradient(90deg,#522c19,#d79954 32%,#81401e 64%,#442312) 2.2% 0/2.25% 100% no-repeat,
+      linear-gradient(90deg,#522c19,#d79954 32%,#81401e 64%,#442312) 98.2% 0/2.25% 100% no-repeat,
+      linear-gradient(#311608ba,transparent 75%);
+  }
+  #footballCampusVisual .repair-stands-roof::before {
+    width:113%;height:10.8cqh;transform:none;border:0;box-shadow:none;
+    clip-path:polygon(17% 26%,100% 0,88.5% 100%,0 100%);
+    background:
+      linear-gradient(177.1deg,transparent 24%,#ec9c54 25%,#743315 29%,transparent 31%),
+      linear-gradient(115deg,transparent 88%,#582b17 99%),
+      linear-gradient(#d8773440,#66280855),
+      url("stand-canopy.png") 50% 25.4%/117% 850% no-repeat;
+  }
+  #footballCampusVisual .pitch-score {left:79.8%;bottom:73.5%;transform:skewY(2.4deg)}
+}
