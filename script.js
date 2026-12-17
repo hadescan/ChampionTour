@@ -1154,8 +1154,9 @@
     const xpRing = document.getElementById('playerXpRing');
 
     levelValue.textContent = String(academyState.level);
+    xpValue.toggleAttribute('data-max', requiredXp === null);
     xpValue.textContent = requiredXp === null
-      ? 'TAMAMLANDI'
+      ? 'MAKS.'
       : `${academyState.xp} / ${requiredXp} XP`;
     xpRing.style.setProperty('--xp-progress', String(academyState.progress));
     const levelCard = document.querySelector('.player-level-card');
@@ -1267,6 +1268,12 @@
       const layer = document.createElement('span');
       layer.className = 'repair-part repair-' + step.id;
       layers.appendChild(layer);
+    }
+    if (layers.querySelector('.repair-stands-vip')) {
+      const score = document.createElement('span');
+      score.className = 'pitch-score';
+      score.textContent = '0–0';
+      layers.appendChild(score);
     }
     scene.appendChild(layers);
   }

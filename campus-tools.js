@@ -75,3 +75,49 @@
   };
   window.ChampionTour.openBasketGym = () => {gym.showModal(); start();};
 })();
+// Team palette for the bunting baked into the different campus textures.
+// Coordinates are normalized against the full sprite atlas, not the viewport.
+(() => {
+  const atlas = [[.249,.109,.352,.134],[.346,.099,.497,.124],[.474,.109,.495,.15],
+    [.336,.397,.365,.445],[.467,.39,.495,.443],[.595,.411,.641,.473],[.854,.117,.931,.158]];
+  const sky = [[.33,.144,.43,.182],[.43,.161,.565,.196],[.66,.20,.79,.232],[.79,.18,.89,.219],[.89,.154,.984,.207]];
+  const portrait = [[.65,.18,.67,.198],[.675,.184,.7,.202],[.705,.19,.748,.204],
+    [.75,.189,.76,.204],[.886,.205,.979,.224]];
+  function paint(name,areas) {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const w=canvas.width=img.naturalWidth,h=canvas.height=img.naturalHeight;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,0,0);
+      for(const [x,y,r,b] of areas){
+        const patch=ctx.getImageData(x*w,y*h,(r-x)*w,(b-y)*h);
+        const pixels=patch.data;
+        for(let i=0;i<pixels.length;i+=4){
+          const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
+          if(red<139 || green<red*.63 || green>red*.98 || blue>green*.55) continue;
+          const white=Math.min(255,red*1.08);
+          pixels[i]=white; pixels[i+1]=white; pixels[i+2]=white;
+        }
+        ctx.putImageData(patch,x*w,y*h);
+      }
+      canvas.toBlob(blob=>{
+        if(blob) document.documentElement.style.setProperty('--team-'+name,'url("'+URL.createObjectURL(blob)+'")');
+      },'image/webp',.96);
+    };
+    img.src='assets/'+name+'.png';
+  }
+  if(location.protocol==='file:') return;
+  paint('academy-sun',sky);
+  let ready=false;
+  function prepareCampus(){
+    if(ready)return;
+    ready=true;
+    for(const suffix of ['','-old']){
+      paint('campus-scenes'+suffix,atlas);
+      paint('academy-portrait'+suffix,portrait);
+    }
+  }
+  new MutationObserver(prepareCampus).observe(document.getElementById('sportsCampusOverlay'),{attributes:true,attributeFilter:['hidden']});
+  if(!document.getElementById('sportsCampusOverlay').hidden)prepareCampus();
+})();

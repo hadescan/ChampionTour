@@ -1886,7 +1886,7 @@ html body, html body *, html body *::before, html body *::after {
 
 /* Sunlit academy and honey maple playing tray */
 .scene {
-  background: #9fbd72 url("assets/academy-sun.png") center 35% / cover no-repeat;
+  background: #9fbd72 var(--team-academy-sun,url("assets/academy-sun.png")) center 35% / cover no-repeat;
   filter:none;
 }
 @media(min-aspect-ratio: 4/5) {
@@ -1920,7 +1920,7 @@ html body, html body *, html body *::before, html body *::after {
 }
 .order-card:not(.order-ready) .order-items {background:#ffefbeab;box-shadow:0 1px 2px #753e2033;}
 /* Illustrated campus */
-.sports-campus-overlay {background:linear-gradient(#123a4c73,#18372aa1),url("assets/academy-sun.png") center/cover;}
+.sports-campus-overlay {background:linear-gradient(#123a4c73,#18372aa1),var(--team-academy-sun,url("assets/academy-sun.png")) center/cover;}
 .sports-campus-screen,.football-renovation-screen {border-color:#ffdf95;box-shadow:0 4px 0 #ac622f,0 15px 42px #11263377;}
 .campus-screen-header,.renovation-header {background:linear-gradient(120deg,#fff5cf,#fff0b6 55%,#f8d18a);border-bottom:2px solid #da9947;}
 .campus-map {background:linear-gradient(150deg,#f8e4b5,#efc781);grid-auto-rows:minmax(210px,1fr);padding:16px;gap:14px;}
@@ -1930,7 +1930,7 @@ html body, html body *, html body *::before, html body *::after {
 .campus-academy-card .campus-academy-art,
 .campus-academy-card.is-locked .campus-academy-art {
   height:100%; width:100%;
-  background:url("assets/campus-scenes.png") var(--cx,0%) var(--cy,0%)/202% 305% no-repeat;
+  background:var(--team-campus-scenes,url("assets/campus-scenes.png")) var(--cx,0%) var(--cy,0%)/202% 305% no-repeat;
   border-bottom:2px solid #efb659;
 }
 .campus-academy-card.is-locked .campus-academy-art {filter:saturate(.72);}
@@ -1944,7 +1944,7 @@ html body, html body *, html body *::before, html body *::after {
 .campus-card-status {top:7px;right:7px;bottom:auto;border:2px solid #fff1c2;box-shadow:0 2px 3px #3d210a66;}
 .campus-academy-card.is-locked .campus-card-status {background:#284353db;}
 #footballCampusVisual {
-  background:url("assets/campus-scenes.png") 0 0/202% 305% no-repeat;
+  background:var(--team-campus-scenes,url("assets/campus-scenes.png")) 0 0/202% 305% no-repeat;
   overflow:hidden;isolation:isolate;
 }
 #footballCampusVisual > div {display:none;}
@@ -1975,7 +1975,7 @@ html body, html body *, html body *::before, html body *::after {
 .facility-pin.built {background:#168454;}
 .pin-0 {left:24%;top:29%}.pin-1 {left:77%;top:36%}.pin-2 {left:52%;top:78%}
 @media(max-width:700px) {
-  #footballCampusVisual {background:url("assets/academy-portrait.png") center 43% /cover no-repeat;filter:none;}
+  #footballCampusVisual {background:var(--team-academy-portrait,url("assets/academy-portrait.png")) center 43% /cover no-repeat;filter:none;}
   .facility-progress-strip {scrollbar-width:none;}
   .renovation-action-button:disabled {opacity:1;background:#586f68;color:white;box-shadow:0 3px #384c46;}
   .campus-close-button {font-size:14px;padding:8px 14px;}
@@ -2027,7 +2027,7 @@ html body, html body *, html body *::before, html body *::after {
 /* Renovation layers share one coordinate system with the background. */
 #renovationExit {flex:none;white-space:nowrap;min-height:40px;padding:9px 18px;font-size:15px;}
 #footballCampusVisual, .campus-art-football {
-  --finished:url("assets/campus-scenes.png");
+  --finished:var(--team-campus-scenes,url("assets/campus-scenes.png"));
   --scene-size:202% 305%;
   --building:polygon(6% 30%,20% 30%,20% 12%,32% 12%,32% 29%,49% 30%,49% 56%,6% 56%);
   --roof:polygon(6% 18%,13% 14%,21% 19%,22% 0,33% 0,33% 19%,45% 24%,50% 34%,49% 39%,6% 36%);
@@ -2041,8 +2041,8 @@ html body, html body *, html body *::before, html body *::after {
   --far-net:polygon(73.8% 60%,74.4% 47%,76.5% 44%,86% 45%,87% 56%,86% 62%,82% 62%);
   --flag-x:36.9%;--flag-base:25.5%;
 }
-#footballCampusVisual {--original:url("assets/campus-scenes-old.png");background:var(--original) 0 0 /var(--scene-size) no-repeat;filter:none;}
-#campusAcademyGrid .campus-academy-art {background-image:url("assets/campus-scenes-old.png");}
+#footballCampusVisual {--original:var(--team-campus-scenes-old,url("assets/campus-scenes-old.png"));background:var(--original) 0 0 /var(--scene-size) no-repeat;filter:none;}
+#campusAcademyGrid .campus-academy-art {background-image:var(--team-campus-scenes-old,url("assets/campus-scenes-old.png"));}
 .repair-layers,.campus-academy-art > .repair-layers,.repair-part {
   display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
 }
@@ -2063,7 +2063,7 @@ html body, html body *, html body *::before, html body *::after {
 /* Resolve both goal footprints after the stand, garden and pitch are painted.
    Each footprint covers the union of the old and new posts and nets. */
 .repair-goals {display:none}
-.repair-layers {--net-scene:var(--original,url("assets/campus-scenes-old.png"))}
+.repair-layers {--net-scene:var(--original,var(--team-campus-scenes-old,url("assets/campus-scenes-old.png")))}
 .repair-layers:has(> .repair-goals) {--net-scene:var(--finished)}
 .repair-layers::before,.repair-layers::after {
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -2116,22 +2116,12 @@ html body, html body *, html body *::before, html body *::after {
 @media (max-width:700px) {
   #footballCampusVisual .repair-clubhouse-flag {width:13.5%;height:10.5%}
 }
-.repair-stands-vip {right:5%;top:31%;padding:.5cqh 1cqw;background:#693b71;}
 .repair-stands-vip::after {content:"VIP";}
-.repair-fitness-shell,.repair-locker-room,.repair-medical-room {left:3%;bottom:5%;width:14%;height:11%;border-top:2cqh solid #ae542e;background:linear-gradient(90deg,#efc587 30%,#663b2b 30% 70%,#f5d68e 70%);}
-.repair-fitness-equipment {left:5%;bottom:9%;width:10%;height:4%;background:repeating-linear-gradient(90deg,#193749 0 15%,#b4d6df 15% 24%);border:0;}
-.repair-locker-room {left:17%;width:9%;background:repeating-linear-gradient(90deg,#f5dbab 0 24%,#417f87 24% 48%);}
-.repair-medical-room {left:26%;width:9%;background:white;color:#da3e2d;}
-.repair-medical-room::after {content:"+";font-size:4cqh;}
-.repair-campus-gate {right:7%;bottom:3%;width:17%;height:10%;border-radius:50% 50% 0 0;border:1cqh solid #ffe0a2;border-bottom:none;background:repeating-linear-gradient(90deg,#244445 0 5%,transparent 5% 13%);}
-.repair-training-pitch {right:26%;bottom:2%;width:13%;height:8%;border-color:#fff;background:linear-gradient(90deg,#559a44 48%,#fff 48% 52%,#559a44 52%);transform:skew(-20deg);}
-.repair-floodlight-bases,.repair-floodlights {left:56%;top:21%;width:1%;height:23%;background:#425666;border:0;box-shadow:38cqw 0 #425666;}
-.repair-floodlights {left:53%;height:4%;width:7%;background:repeating-linear-gradient(90deg,#ffffbe 0 19%,#426075 19% 25%);box-shadow:0 0 3cqh #fff998,38cqw 0 #fffec7,38cqw 0 3cqh #fff998;}
 @media(max-width:700px) {
  #footballCampusVisual {
-  --original:url("assets/academy-portrait-old.png");
+  --original:var(--team-academy-portrait-old,url("assets/academy-portrait-old.png"));
   background-image:var(--original);
-  --finished:url("assets/academy-portrait.png");--scene-size:100% 100%;
+  --finished:var(--team-academy-portrait,url("assets/academy-portrait.png"));--scene-size:100% 100%;
   --building:polygon(0 12%,13% 12%,13% 3%,31% 3%,31% 12%,56% 12%,56% 32%,0 39%);
   --base:polygon(0 35%,56% 29%,56% 33%,0 40%);
   --roof:polygon(0 11%,13% 10%,13% 2%,32% 2%,32% 10%,44% 11%,48% 16%,57% 20%,57% 24%,0 22%);
@@ -2273,8 +2263,34 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
 .tour-box form button{float:right;padding:3px 10px;font-size:21px}
 .tour-box h2{margin:6px 0 14px;font-size:21px}
 .tour-box p{margin:14px 0;line-height:1.35}
-.court{clear:both;aspect-ratio:2.3;background:url(assets/campus-scenes.png) 100% 0/202% 305%;border-radius:14px}
+.court{clear:both;aspect-ratio:2.3;background:var(--team-campus-scenes,url(assets/campus-scenes.png)) 100% 0/202% 305%;border-radius:14px}
 #meter{height:26px;margin:20px 12px;background:linear-gradient(90deg,#19465a 38%,#4ec279 38% 62%,#19465a 62%);border-radius:12px;position:relative}
 #basketBall{position:absolute;top:50%;transform:translate(-50%,-50%);font:26px/1 "Segoe UI Emoji",sans-serif}
-#campusAcademyGrid .campus-academy-card.is-available .campus-academy-art{background-image:url(assets/campus-scenes.png)}
+#campusAcademyGrid .campus-academy-card.is-available .campus-academy-art{background-image:var(--team-campus-scenes,url(assets/campus-scenes.png))}
 @media(max-width:700px){.campus-screen-footer{flex-wrap:wrap;justify-content:space-evenly}#campusProgressText{width:100%;text-align:center;display:flex;justify-content:space-around}#transfer{font-size:13px}}
+/* Facility upgrades remain visible in the progress strip. Keep the pitch clear. */
+.repair-fitness-shell,.repair-fitness-equipment,.repair-locker-room,.repair-medical-room,
+.repair-campus-gate,.repair-training-pitch {display:none}
+.repair-stands-vip {right:6%;top:32%;padding:.18cqh .58cqw;border:.2cqh solid #e3d6b9;background:#153446;color:white;font:800 1.9cqh/1.2 system-ui;border-radius:.3cqh;box-shadow:0 .35cqh .25cqh #432c19aa;transform:skewY(2deg)}
+.repair-floodlight-bases,.repair-floodlights {inset:0;z-index:2;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.repair-floodlight-bases::before,.repair-floodlight-bases::after,
+.repair-floodlights::before,.repair-floodlights::after {
+  content:"";position:absolute;bottom:52%;left:61%;width:16%;height:31%;
+  background:url("stadium-mast.png") center/100% 100% no-repeat;
+  transform:translateX(-50%);filter:drop-shadow(.08cqw .2cqh .12cqh #36241166)
+}
+.repair-floodlight-bases::after,.repair-floodlights::after {left:97.8%;bottom:45%;transform:translateX(-50%) scaleX(-1)}
+.repair-floodlight-bases::before,.repair-floodlight-bases::after {clip-path:inset(19% 0 0)}
+.repair-layers:has(.repair-floodlights) .repair-floodlight-bases {display:none}
+.repair-layers .repair-stands-vip::before {content:none}
+.pitch-score {position:absolute;z-index:2;left:50.5%;bottom:52%;width:8.3%;height:10%;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#233d4a,#0b1923);border:.4cqh solid #6c7879;border-top-color:#c2cbca;border-radius:.55cqh;box-shadow:0 .35cqh .45cqh #37241088;color:#fff6cc;font:900 min(2.1cqw,4.5cqh)/1 monospace;transform:skewY(-3deg)}
+.pitch-score::before,.pitch-score::after {content:"";position:absolute;top:100%;height:65%;width:5%;background:linear-gradient(90deg,#42515a,#bcc3ba,#374651);left:13%}
+.pitch-score::after {left:82%}
+@media(max-width:700px){
+ #footballCampusVisual .repair-floodlights::before,#footballCampusVisual .repair-floodlight-bases::before {left:58%;bottom:67%;width:37%;height:16%}
+ #footballCampusVisual .repair-floodlights::after,#footballCampusVisual .repair-floodlight-bases::after {left:96%;bottom:59%;width:40%;height:18%}
+ #footballCampusVisual .repair-stands-vip {top:27%;right:9%;font-size:2cqw}
+ #footballCampusVisual .pitch-score {left:64%;bottom:75%;width:17%;height:4.7%;font-size:4.5cqw;transform:skewY(7deg)}
+}
+.campus-academy-art .pitch-score {border-width:1px;font-size:2cqw}
+.game-header .level-copy #xpValue[data-max] {font-size:10px;letter-spacing:0}
