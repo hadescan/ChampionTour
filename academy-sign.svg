@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 132" role="img" aria-labelledby="title">
+<title id="title">Champion Tour · Football Academy</title>
+<defs>
+ <linearGradient id="gold" x2="0" y2="1">
+  <stop stop-color="#fff3ab"/><stop offset=".23" stop-color="#ffc052"/><stop offset=".48" stop-color="#fff4ac"/><stop offset=".7" stop-color="#e98c27"/><stop offset="1" stop-color="#ffda67"/>
+ </linearGradient>
+ <linearGradient id="enamel" x2=".1" y2="1">
+  <stop stop-color="#238089"/><stop offset=".45" stop-color="#105367"/><stop offset=".54" stop-color="#0c4055"/><stop offset="1" stop-color="#072640"/>
+ </linearGradient>
+ <radialGradient id="leather" cx=".35" cy=".25" r=".8">
+  <stop stop-color="#fff"/><stop offset=".65" stop-color="#fff3ce"/><stop offset="1" stop-color="#c99857"/>
+ </radialGradient>
+ <path id="board" d="M16 19H574Q576 32 593 34V96Q576 97 574 111H16Z"/>
+ <path id="shield" d="M6 21Q35 18 67 4Q95 18 128 21L122 74Q118 101 67 126Q16 101 12 74Z"/>
+ <path id="star" d="M0-10 3-3 11-3 5 2 7 10 0 6-7 10-5 2-11-3-3-3Z" fill="url(#gold)" stroke="#673509" stroke-width="1"/>
+</defs>
+<g stroke-linejoin="round">
+ <use href="#board" y="6" fill="#76401d" stroke="#492516" stroke-width="7"/>
+ <use href="#board" fill="url(#gold)" stroke="#713818" stroke-width="5"/>
+ <path d="M32 27H568Q572 38 585 40V89Q573 92 568 103H32Z" fill="url(#enamel)" stroke="#81471e" stroke-width="3"/>
+ <path d="M125 34H563L569 41H125Z" fill="#a3f5e2" opacity=".17"/>
+ <path d="M132 95H562" stroke="#ffc565" stroke-width="2"/>
+ <circle cx="573" cy="65" r="5" fill="url(#gold)" stroke="#693510" stroke-width="2"/>
+ <text x="139" y="85" textLength="422" lengthAdjust="spacingAndGlyphs" fill="#fff3bb" stroke="#061f35" stroke-width="6" paint-order="stroke" font-family="Trebuchet MS,Arial,sans-serif" font-weight="1000" font-size="55">CHAMPION TOUR</text>
+ <use href="#shield" y="2" fill="#71331a" stroke="#442312" stroke-width="7"/>
+ <use href="#shield" fill="url(#gold)" stroke="#8d4d17" stroke-width="3"/>
+ <path d="M15 28Q40 25 67 13Q96 25 119 28L114 71Q110 95 67 116Q25 94 20 71Z" fill="url(#enamel)" stroke="#83441a" stroke-width="3"/>
+ <use href="#star" x="67" y="26"/>
+ <use href="#star" transform="translate(42 33) scale(.7)"/>
+ <use href="#star" transform="translate(92 33) scale(.7)"/>
+ <g transform="translate(67 71)" stroke="#172636" stroke-linejoin="round">
+  <circle r="33" fill="url(#leather)" stroke="#f3bc4f" stroke-width="4"/>
+  <path d="M0-12 12-4 7 10H-7L-12-4Z M-11-29Q0-34 11-29L0-23Z M-31-2Q-30-14-23-20L-22-7Z M31-2Q30-14 23-20L22-7Z M-26 17Q-20 27-10 29L-15 19Z M26 17Q20 27 10 29L15 19Z" fill="#132339" stroke-width="2"/>
+  <path d="M0-12V-24M12-4 23-7M-12-4-23-7M7 10 15 20M-7 10-15 20" fill="none" stroke-width="2.6"/>
+ </g>
+</g>
+</svg>

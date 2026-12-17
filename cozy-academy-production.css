@@ -2038,7 +2038,7 @@ html body, html body *, html body *::before, html body *::after {
   --stand-top:polygon(68% 27%,100% 27%,100% 41%,68% 39%);
   --garden:polygon(0 47%,48% 47%,48% 54%,0 66%);
   --goal:polygon(3% 64%,20% 61%,22% 88%,3% 88%,3% 64%,75% 44%,90% 44%,90% 60%,75% 60%,75% 44%);
-  --flag-x:33%;--flag-y:16%;--sign-x:24%;--sign-y:40%;
+  --flag-x:33%;--flag-y:16%;
 }
 #footballCampusVisual {background:url("assets/campus-scenes-old.png") 0 0 /var(--scene-size) no-repeat;filter:none;}
 #campusAcademyGrid .campus-academy-art {background-image:url("assets/campus-scenes-old.png");}
@@ -2072,8 +2072,18 @@ html body, html body *, html body *::before, html body *::after {
   font-size:min(2.5cqw,3cqh);color:#fff9db;background:#13596b;border:.42cqh solid #ffd576;
   box-shadow:0 .4cqh .5cqh #33271877;border-radius:1cqh;
 }
-.repair-academy-sign {left:var(--sign-x);top:var(--sign-y);width:6%;height:5%;}
-.repair-academy-sign::after {content:"CT";}
+.repair-part.repair-academy-sign {
+  left:27%;top:39%;transform:translate(-50%,-50%);
+  width:clamp(25%,220px,39%);height:auto;aspect-ratio:600/132;
+  border:0;border-radius:0;box-shadow:none;overflow:visible;
+  background:transparent url("academy-sign.svg") center/contain no-repeat;
+  filter:drop-shadow(0 .65cqh .35cqh #421705aa);
+}
+#footballCampusVisual.renovation-step-academy-sign .pin-0 {top:22%}
+@media(max-width:700px) {
+  #footballCampusVisual .repair-academy-sign {left:28%;top:22%;width:53%}
+  #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
+}
 .repair-clubhouse-flag {left:var(--flag-x);top:var(--flag-y);width:6%;height:11%;border:0;border-left:.5cqh solid #fff3c4;border-radius:0;background:linear-gradient(#ee5334 0 24%,#ffd955 24% 42%,transparent 42%);clip-path:polygon(0 0,100% 0,83% 20%,100% 42%,15% 42%,15% 100%,0 100%);}
 .repair-stands-vip {right:5%;top:31%;padding:.5cqh 1cqw;background:#693b71;}
 .repair-stands-vip::after {content:"VIP";}
@@ -2099,7 +2109,7 @@ html body, html body *, html body *::before, html body *::after {
   --garden:polygon(0 28%,55% 28%,55% 33%,0 42%);
   --pitch:polygon(0 41%,52% 32%,100% 43%,100% 67%,38% 87%,0 72%);
   --goal:polygon(5% 37%,26% 35%,26% 47%,5% 47%,5% 37%,75% 63%,100% 61%,100% 73%,75% 76%,75% 63%);
-  --flag-x:31%;--flag-y:5%;--sign-x:35%;--sign-y:22%;
+  --flag-x:34%;--flag-y:5%;
  }
  #footballCampusVisual .repair-clubhouse-walls {mask-image:linear-gradient(transparent 19%,black 24%);}
  #footballCampusVisual .repair-stands-vip {top:23%;}
