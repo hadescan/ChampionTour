@@ -157,7 +157,7 @@
     }
 
     if (saved && Number.isFinite(saved.energy)) {
-      state.energy = Math.min(MAX_ENERGY, Math.max(0, Math.floor(saved.energy)));
+      state.energy = Math.max(0, Math.floor(saved.energy));
       state.nextEnergyAt = Number.isFinite(saved.nextEnergyAt) ? saved.nextEnergyAt : null;
     }
 
@@ -172,14 +172,15 @@
         nextEnergyAt: state.nextEnergyAt,
         savedAt: Date.now()
       }));
+      return true;
     } catch (error) {
       console.warn('Enerji durumu kaydedilemedi.', error);
+      return false;
     }
   }
 
   function updateRegeneration(now) {
     if (state.energy >= MAX_ENERGY) {
-      state.energy = MAX_ENERGY;
       state.nextEnergyAt = null;
       return false;
     }
@@ -217,6 +218,7 @@
 
     const wasFull = state.energy === MAX_ENERGY;
     state.energy -= amount;
+    daily.track({ spent: amount });
 
     if (wasFull || !Number.isFinite(state.nextEnergyAt)) {
       state.nextEnergyAt = Date.now() + REGEN_INTERVAL_MS;
@@ -242,7 +244,7 @@
 
     const infiniteEnergy = TESTING_MODE.enabled && TESTING_MODE.infiniteEnergyInTest;
     value.textContent = infiniteEnergy ? '∞' : String(state.energy);
-    fill.style.width = `${(state.energy / MAX_ENERGY) * 100}%`;
+    fill.style.width = `${Math.min(100, (state.energy / MAX_ENERGY) * 100)}%`;
 
     if (infiniteEnergy || state.energy >= MAX_ENERGY) {
       timer.textContent = '';
@@ -1463,7 +1465,7 @@
   function awardAcademyXp(amount) {
     const progress = Academy.addXp(amount);
     if (progress.levelUps.length) {
-      state.energy = MAX_ENERGY;
+      state.energy = Math.max(state.energy, MAX_ENERGY);
       state.nextEnergyAt = null;
       saveEnergy();
       renderEnergy();
@@ -1741,6 +1743,7 @@
     saveBoardState();
     renderStorage();
     renderEconomy();
+    daily.track({ orders: 1, gold: completed.rewards.coins });
     const academyProgress = awardAcademyXp(completed.rewards.xp);
     document.getElementById('reputationValue').textContent =
       String(completed.reputationProgress.reputation);
@@ -1971,6 +1974,7 @@
       gems: order.rewards.gems
     });
     const completed = ProducerProgression.completeMastery(chainId);
+    daily.track({ orders: 1, gold: order.rewards.coins });
     saveBoardState();
     renderStorage();
     renderEconomy();
@@ -2307,6 +2311,7 @@
       showToast(window.t('orders.wrong_item'));
       return false;
     }
+    daily.track({ orders: 1, gold: completed.rewards.coins });
     const academyProgress = awardAcademyXp(completed.rewards.xp);
     document.getElementById('reputationValue').textContent =
       String(completed.reputationProgress.reputation);
@@ -2727,6 +2732,7 @@
         320
       );
       showToast(TEXT.noEnergy);
+      daily.open('shop');
       return false;
     }
 
@@ -3297,6 +3303,9 @@
           celebrateCoin(toCell);
         }
         saveBoardState();
+        daily.track(from.type === 'coin'
+          ? { coin: 1, gold: nextLevel === DATA.coinChain.maxLevel ? DATA.coinChain.level4Reward : 0 }
+          : { merge: 1, tier: nextLevel });
         if (selectedCellIndex === fromIndex || selectedCellIndex === toIndex) {
           selectedCellIndex = toIndex;
         }
@@ -3533,10 +3542,28 @@
     showSaleToast(item, index);
   }
 
+  let daily;
   function init() {
     applyTranslations();
     applyUiIcons();
     loadEnergy();
+    daily = window.createDailyRewards({
+      level: () => Academy.getState().level,
+      balance: () => ({ ...Progression.getEconomy(), energy: state.energy }),
+      grant({ gems = 0, coins = 0, energy = 0 }) {
+        if (!Progression.adjustEconomy({ gems, coins })) return false;
+        const old = { energy: state.energy, nextEnergyAt: state.nextEnergyAt };
+        state.energy += energy;
+        if (state.energy >= MAX_ENERGY) state.nextEnergyAt = null;
+        if (energy && !saveEnergy()) {
+          Object.assign(state, old);
+          Progression.adjustEconomy({ gems: -gems, coins: -coins });
+          return false;
+        }
+        return true;
+      },
+      refresh() { renderEconomy(); renderEnergy(); GameAudio.play('reward'); }
+    });
     createBoard();
     document.getElementById('renovationExit').addEventListener('click', closeSportsCampus);
     document.getElementById('campusCloseButton').addEventListener(
