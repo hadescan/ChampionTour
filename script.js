@@ -1070,6 +1070,7 @@
     image.style.background = 'transparent';
     image.style.objectFit = 'contain';
     wrapper.appendChild(image);
+    addCoinLevel(wrapper, item);
     cell.appendChild(wrapper);
     if (index === selectedCellIndex) cell.classList.add('item-selected');
     cell.setAttribute('aria-label', image.alt);
@@ -2695,6 +2696,7 @@
       image.alt = '';
       image.draggable = false;
       content.appendChild(image);
+      addCoinLevel(content, item);
       ghost.appendChild(content);
     } else {
       ghost = document.createElement('div');
@@ -2869,6 +2871,15 @@
     startPointer(fromIndex, event);
   }
 
+  function addCoinLevel(container, item) {
+    if (item.type !== 'coin' || item.level < 2) return;
+    const badge = document.createElement('span');
+    badge.textContent = String(item.level);
+    badge.setAttribute('aria-hidden', 'true');
+    badge.style.cssText = 'position:absolute;right:1%;bottom:1%;z-index:3;pointer-events:none;display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:#15485b;color:white;border:1px solid #ffe08a;font:bold clamp(10px,3.2vw,14px)/1 sans-serif';
+    container.appendChild(badge);
+  }
+
   function startPointer(fromIndex, event) {
     const item = state.cells[fromIndex];
     if (!item || state.drag) return;
@@ -3026,7 +3037,7 @@
     const deliveryGhost = finishPointer(invalidDrop, Boolean(orderMatches));
 
     if (!wasMoved) {
-      if (item.type === 'ball') handleItemTap(fromIndex, item);
+      if (item.type === 'ball' || item.type === 'coin') handleItemTap(fromIndex, item);
       return;
     }
 
@@ -3053,7 +3064,8 @@
     const isDoubleTap = lastItemTapIndex === index && now - lastItemTapAt <= 320;
     lastItemTapIndex = index;
     lastItemTapAt = now;
-    showItemInfo(item.level, index, item.chainId);
+    if (item.type === 'coin') clearItemInfo();
+    else showItemInfo(item.level, index, item.chainId);
 
     if (isDoubleTap) {
       lastItemTapIndex = -1;
@@ -3063,7 +3075,7 @@
 
   function autoMerge(fromIndex) {
     const from = state.cells[fromIndex];
-    if (!from || from.type !== 'ball' || from.level >= chainMaxLevel(from.chainId)) return false;
+    if (!from || !['ball', 'coin'].includes(from.type) || from.level >= (from.type === 'coin' ? DATA.coinChain.maxLevel : chainMaxLevel(from.chainId))) return false;
 
     const fromRow = Math.floor(fromIndex / BOARD_COLUMNS);
     const fromColumn = fromIndex % BOARD_COLUMNS;
@@ -3072,11 +3084,7 @@
 
     state.cells.forEach((candidate, index) => {
       if (
-        index === fromIndex ||
-        cellElements[index].classList.contains('merge-resolving') ||
-        candidate?.type !== 'ball' ||
-        candidate.chainId !== from.chainId ||
-        candidate.level !== from.level
+        !candidate || !isValidTarget(fromIndex, index)
       ) return;
 
       const row = Math.floor(index / BOARD_COLUMNS);
@@ -3237,7 +3245,7 @@
       to.level === chainMaxLevel(to.chainId)
     ) {
       showToast(TEXT.maxReached);
-    } else if (from.type === 'ball' && to.type === 'ball') {
+    } else if (['ball', 'coin'].includes(from.type) && ['ball', 'coin'].includes(to.type)) {
       showToast(TEXT.sameLevel);
     }
   }
