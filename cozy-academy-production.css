@@ -2038,7 +2038,7 @@ html body, html body *, html body *::before, html body *::after {
   --stand-top:polygon(68% 27%,100% 27%,100% 41%,68% 39%);
   --garden:polygon(0 47%,48% 47%,48% 54%,0 66%);
   --goal:polygon(3% 64%,20% 61%,22% 88%,3% 88%,3% 64%,75% 44%,90% 44%,90% 60%,75% 60%,75% 44%);
-  --flag-x:33%;--flag-y:16%;
+  --flag-x:36.9%;--flag-base:25.5%;
 }
 #footballCampusVisual {background:url("assets/campus-scenes-old.png") 0 0 /var(--scene-size) no-repeat;filter:none;}
 #campusAcademyGrid .campus-academy-art {background-image:url("assets/campus-scenes-old.png");}
@@ -2065,7 +2065,7 @@ html body, html body *, html body *::before, html body *::after {
 .repair-main-path {clip-path:polygon(27% 100%,100% 74%,100% 100%);}
 .repair-champions-square {clip-path:polygon(0 78%,44% 100%,0 100%);}
 .repair-football-finale {filter:saturate(1.08);}
-.repair-academy-sign,.repair-clubhouse-flag,.repair-stands-vip,.repair-fitness-shell,
+.repair-academy-sign,.repair-stands-vip,.repair-fitness-shell,
 .repair-fitness-equipment,.repair-locker-room,.repair-medical-room,.repair-campus-gate,
 .repair-training-pitch,.repair-floodlight-bases,.repair-floodlights {
   inset:auto;z-index:1;display:grid;place-items:center;
@@ -2089,7 +2089,18 @@ html body, html body *, html body *::before, html body *::after {
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
 }
-.repair-clubhouse-flag {left:var(--flag-x);top:var(--flag-y);width:6%;height:11%;border:0;border-left:.5cqh solid #fff3c4;border-radius:0;background:linear-gradient(#ee5334 0 24%,#ffd955 24% 42%,transparent 42%);clip-path:polygon(0 0,100% 0,83% 20%,100% 42%,15% 42%,15% 100%,0 100%);}
+/* The socket at (12,158) sits on the right roof ridge in each painting. */
+.repair-part.repair-clubhouse-flag {
+  inset:auto;
+  left:var(--flag-x);top:var(--flag-base);
+  width:7.8%;height:21%;
+  transform:translate(-8%,-98.75%);
+  z-index:1;
+  background:transparent url("academy-flag.svg") center/100% 100% no-repeat;
+}
+@media (max-width:700px) {
+  #footballCampusVisual .repair-clubhouse-flag {width:14%;height:11.5%}
+}
 .repair-stands-vip {right:5%;top:31%;padding:.5cqh 1cqw;background:#693b71;}
 .repair-stands-vip::after {content:"VIP";}
 .repair-fitness-shell,.repair-locker-room,.repair-medical-room {left:3%;bottom:5%;width:14%;height:11%;border-top:2cqh solid #ae542e;background:linear-gradient(90deg,#efc587 30%,#663b2b 30% 70%,#f5d68e 70%);}
@@ -2114,7 +2125,7 @@ html body, html body *, html body *::before, html body *::after {
   --garden:polygon(0 28%,55% 28%,55% 33%,0 42%);
   --pitch:polygon(0 41%,52% 32%,100% 43%,100% 67%,38% 87%,0 72%);
   --goal:polygon(5% 37%,26% 35%,26% 47%,5% 47%,5% 37%,75% 63%,100% 61%,100% 73%,75% 76%,75% 63%);
-  --flag-x:34%;--flag-y:5%;
+  --flag-x:34.2%;--flag-base:13.3%;
  }
  #footballCampusVisual .repair-clubhouse-walls {mask-image:linear-gradient(transparent 19%,black 24%);}
  #footballCampusVisual .repair-stands-vip {top:23%;}

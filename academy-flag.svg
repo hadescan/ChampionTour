@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 160" preserveAspectRatio="none" role="img" aria-labelledby="flag-title">
+  <title id="flag-title">Champion Tour kırmızı beyaz akademi bayrağı</title>
+  <defs>
+    <linearGradient id="mast">
+      <stop stop-color="#383646"/><stop offset=".32" stop-color="white"/>
+      <stop offset=".58" stop-color="#b5bbc7"/><stop offset="1" stop-color="#444355"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".32" cy=".25" r=".72">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#dce5ef"/><stop offset="1" stop-color="#464759"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1=".25" x2="1" y2=".35">
+      <stop stop-color="#67071c" stop-opacity=".3"/><stop offset=".24" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".46" stop-color="#61031c" stop-opacity=".18"/><stop offset=".59" stop-color="#37001d" stop-opacity=".52"/>
+      <stop offset=".74" stop-color="#68051c" stop-opacity=".12"/><stop offset=".91" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#76091c" stop-opacity=".15"/>
+    </linearGradient>
+    <path id="cloth" d="M16 19C69 -8 86 47 147 17Q132 51 147 87C89 116 67 61 16 89Z"/>
+    <clipPath id="edge"><use href="#cloth"/></clipPath>
+  </defs>
+  <path d="M2 157L12 149 31 157 17 160Z" fill="#391616" opacity=".52"/>
+  <path d="M5 157V149L9 143H15L20 150V157Z" fill="#5b3e3a" stroke="#38232c" stroke-width="2"/>
+  <rect x="9" y="8" width="6" height="141" rx="2" fill="url(#mast)" stroke="#494253" stroke-width="1.5"/>
+  <path d="M6 148H18M6 153H18M9 21H20M9 86H20" stroke="#cac9d0" stroke-width="3"/>
+  <circle cx="12" cy="8" r="6.3" fill="url(#cap)" stroke="#4a4351" stroke-width="1.5"/>
+  <use href="#cloth" fill="#d6092e" stroke="#860d28" stroke-width="2"/>
+  <g clip-path="url(#edge)">
+    <path d="M72 10Q97 57 77 99L101 109Q121 56 96 9Z" fill="white"/>
+    <path d="M25 33Q42 30 49 23Q58 30 73 31L71 52Q69 66 49 75Q29 68 27 53Z" fill="white"/>
+    <path d="M49 31L54 43 68 43 57 52 60 65 49 57 38 65 41 52 30 44 44 43Z" fill="#c50929"/>
+    <path d="M16 22C69 -5 86 50 147 20" fill="none" stroke="#fff" stroke-opacity=".52" stroke-width="2"/>
+    <path d="M16 85C67 57 89 112 147 83" fill="none" stroke="#76021a" stroke-opacity=".36" stroke-width="2"/>
+    <use href="#cloth" fill="url(#silk)"/>
+  </g>
+</svg>
