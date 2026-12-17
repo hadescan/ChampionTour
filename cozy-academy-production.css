@@ -2266,3 +2266,15 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
   background:#10365188;border-radius:10px;padding:1px 7px;text-shadow:none;
 }
 #itemInfoPanel #productionModeControl:not([hidden]):active {transform:translateY(2px);}
+
+.tour-btn,.tour-box form button{background:linear-gradient(#45b98a,#12705a);border:1px solid #ffe2a0;border-radius:15px;padding:10px;color:white;font:inherit;font-weight:800;box-shadow:0 3px #165748;cursor:pointer}
+.tour-box{width:min(90vw,395px);padding:20px;border:3px solid #fff3bf;background:linear-gradient(#fff8e0,#ffe4ac);color:#173f56;text-align:center;border-radius:24px;box-shadow:0 7px #986229}
+.tour-box::backdrop{background:#092b3cc4}
+.tour-box form button{float:right;padding:3px 10px;font-size:21px}
+.tour-box h2{margin:6px 0 14px;font-size:21px}
+.tour-box p{margin:14px 0;line-height:1.35}
+.court{clear:both;aspect-ratio:2.3;background:url(assets/campus-scenes.png) 100% 0/202% 305%;border-radius:14px}
+#meter{height:26px;margin:20px 12px;background:linear-gradient(90deg,#19465a 38%,#4ec279 38% 62%,#19465a 62%);border-radius:12px;position:relative}
+#basketBall{position:absolute;top:50%;transform:translate(-50%,-50%);font:26px/1 "Segoe UI Emoji",sans-serif}
+#campusAcademyGrid .campus-academy-card.is-available .campus-academy-art{background-image:url(assets/campus-scenes.png)}
+@media(max-width:700px){.campus-screen-footer{flex-wrap:wrap;justify-content:space-evenly}#campusProgressText{width:100%;text-align:center;display:flex;justify-content:space-around}#transfer{font-size:13px}}

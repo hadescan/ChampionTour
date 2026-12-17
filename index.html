@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173f61">
   <title>Champion Tour — Futbol Birleştirme Prototipi</title>
   <link rel="stylesheet" href="style.css?v=cozy-reference-3">
-  <link rel="stylesheet" href="cozy-academy-production.css?v=nets-1">
+  <link rel="stylesheet" href="cozy-academy-production.css?v=campus-30">
   <link rel="stylesheet" href="daily.css?v=gifts-1">
 </head>
 <body>
@@ -210,6 +210,7 @@
       <div class="campus-map" id="campusAcademyGrid" aria-label="Spor akademileri"></div>
       <footer class="campus-screen-footer">
         <span id="campusProgressText">Football Academy yenileniyor</span>
+        <button type="button" class="tour-btn" id="transfer">Kayıt aktar</button>
         <button type="button" class="campus-close-button" id="campusCloseButton">Oyuna devam et</button>
       </footer>
     </section>
@@ -266,9 +267,29 @@
   <script src="js/producer-progression.js?v=mastery-guide-1"></script>
   <script src="js/progression.js?v=balance-1"></script>
   <script src="js/sports-content.js?v=sprint-8-4-multi-producer"></script>
-  <script src="js/academy.js?v=sprint-8-4-multi-producer"></script>
+  <script src="js/academy.js?v=campus-30"></script>
   <script src="js/audio.js"></script>
   <script src="daily.js?v=gifts-2"></script>
-  <script src="script.js?v=vault-1"></script>
+  <script src="script.js?v=campus-30"></script>
+  <dialog id="transferBox" class="tour-box">
+    <form method="dialog"><button aria-label="Kapat">×</button></form>
+    <h2>Kayıt aktar</h2>
+    <p>Kaydını indirip diğer cihazına gönder. Orada bu menüden dosyayı seç. İlerleme cihazlar arasında otomatik eşitlenmez.</p>
+    <button class="tour-btn" id="exportTour">Kaydı indir</button>
+    <button class="tour-btn" id="importTour">Dosya seç</button>
+    <input hidden id="tourFile" type="file" accept=".json,application/json">
+    <p id="transferNote" role="status"></p>
+    <button class="tour-btn" id="restoreTour" hidden>Önceki kayda dön</button>
+  </dialog>
+  <dialog id="basketGym" class="tour-box">
+    <form method="dialog"><button aria-label="Kampüse dön">×</button></form>
+    <h2>Basketbol Akademisi</h2>
+    <div class="court"></div>
+    <p>Serbest atış • Top yeşil alandayken şut çek.</p>
+    <div id="meter"><span id="basketBall">🏀</span></div>
+    <p id="score" role="status"></p>
+    <button class="tour-btn" id="shoot">Şut çek</button>
+  </dialog>
+  <script src="campus-tools.js?v=campus-30"></script>
 </body>
 </html>
