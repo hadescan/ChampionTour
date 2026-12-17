@@ -3697,3 +3697,25 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
+;// Wrap the painted masonry and lettering together around the door arch once.
+(() => {
+  const stone = new Image();
+  stone.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1000;
+    canvas.height = 450;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const span = 2.08;
+    for (let i = 0; i < 1200; i++) {
+      const fraction = i / 1200;
+      ctx.setTransform(1, 0, 0, 1, 500, 585);
+      ctx.rotate((fraction - .5) * span);
+      ctx.drawImage(stone, fraction * stone.width, 0, stone.width / 1200, stone.height,
+        -0.8, -617, 1.6, 291);
+    }
+    document.documentElement.style.setProperty('--arch-stone', 'url("' + canvas.toDataURL() + '")');
+  };
+  stone.src = 'clubhouse-stone.png';
+})();
