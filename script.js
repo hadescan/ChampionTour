@@ -1063,14 +1063,13 @@
     const image = document.createElement('img');
     image.className = 'ball';
     image.src = item.type === 'coin'
-      ? DATA.coinChain.assets[item.level]
+      ? coinFaces[item.level]
       : itemSource(item.chainId, item.level);
     image.alt = item.type === 'coin' ? `Para Seviye ${item.level}` : itemName(item.chainId, item.level);
     image.draggable = false;
     image.style.background = 'transparent';
     image.style.objectFit = 'contain';
     wrapper.appendChild(image);
-    addCoinLevel(wrapper, item);
     cell.appendChild(wrapper);
     if (index === selectedCellIndex) cell.classList.add('item-selected');
     cell.setAttribute('aria-label', image.alt);
@@ -1380,7 +1379,7 @@
   }
 
   let promptedStage = 0;
-  function promptReadyRenovation() {
+  function promptReadyRenovation(delay = 320) {
     const current = Academy.getState();
     if (!current.nextRenovation?.affordable || promptedStage === current.appliedLevel) return;
     promptedStage = current.appliedLevel;
@@ -1388,7 +1387,77 @@
       const latest = Academy.getState();
       if (latest.appliedLevel === current.appliedLevel && latest.nextRenovation?.affordable &&
           document.getElementById('sportsCampusOverlay').hidden) openSportsCampus(true);
-    }, 320);
+    }, delay);
+  }
+
+  function flyToHud(icon, target, delay) {
+    const start = icon.getBoundingClientRect();
+    const end = target.getBoundingClientRect();
+    const dx = end.left + end.width / 2 - start.left - start.width / 2;
+    const dy = end.top + end.height / 2 - start.top - start.height / 2;
+    const flight = icon.animate([
+      { transform: 'scale(.6)', opacity: 0 },
+      { transform: 'scale(1.12)', opacity: 1, offset: .14 },
+      { transform: 'scale(1)', opacity: 1, offset: .58 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.35)', opacity: .85 }
+    ], { duration: 1300, delay, easing: 'ease-in-out', fill: 'both' });
+    flight.oncancel = () => icon.remove();
+    flight.onfinish = () => {
+      icon.remove();
+      target.animate([
+        { filter: 'brightness(1)' },
+        { filter: 'brightness(1.6) drop-shadow(0 0 8px #fff293)' },
+        { filter: 'brightness(1)' }
+      ], 480);
+    };
+  }
+
+  function celebrateCoin(cell) {
+    const rect = cell.getBoundingClientRect();
+    const coin = new Image();
+    coin.src = coinFaces[DATA.coinChain.maxLevel];
+    coin.alt = '';
+    const size = Math.min(78, rect.width * 1.35);
+    coin.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;filter:drop-shadow(0 2px 6px #ffb400);width:' + size + 'px;height:' + size + 'px;left:' + (rect.left + (rect.width-size)/2) + 'px;top:' + (rect.top + (rect.height-size)/2) + 'px';
+    document.body.appendChild(coin);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setTimeout(() => coin.remove(), 1100);
+      return;
+    }
+    flyToHud(coin, document.getElementById('coinValue'), 0);
+  }
+
+  function celebrateEnergy(level) {
+    const message = 'Seviye ' + level + ' • Enerjin doldu!';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      showToast(message);
+      return;
+    }
+    const hud = document.querySelector('.energy-card');
+    const banner = document.createElement('div');
+    banner.setAttribute('role', 'status');
+    banner.style.cssText = 'position:fixed;pointer-events:none;z-index:99998;top:34%;left:50%;transform:translateX(-50%);width:min(78vw,275px);box-sizing:border-box;padding:12px 17px 14px 56px;background:linear-gradient(#116681,#103352);border:3px solid #ffdb78;border-radius:22px;box-shadow:0 5px 0 #84501c,0 9px 24px #16263677;color:#fff8cf;font-size:clamp(14px,4.6vw,19px);text-align:center';
+    banner.textContent = message;
+    const track = document.createElement('div');
+    track.style.cssText = 'margin-top:6px;background:#09203c;border:1px solid #ffe8a0;border-radius:10px;overflow:hidden';
+    const charge = document.createElement('div');
+    charge.style.cssText = 'height:10px;transform-origin:left;background:linear-gradient(#e8ffff,#51f7ff 45%,#049ede);border-radius:10px';
+    track.appendChild(charge);
+    banner.appendChild(track);
+    document.body.appendChild(banner);
+    const rect = banner.getBoundingClientRect();
+    const bolt = new Image();
+    bolt.alt = '';
+    bolt.src = hud.querySelector('img').src;
+    bolt.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;width:48px;height:56px;object-fit:contain;filter:drop-shadow(0 0 6px cyan);left:' + (rect.left+6) + 'px;top:' + (rect.top+rect.height/2-28) + 'px';
+    document.body.appendChild(bolt);
+    charge.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {duration:850,delay:120,fill:'both',easing:'ease-out'});
+    const reveal = banner.animate([
+      {opacity:0,translate:'0 15px'}, {opacity:1,translate:'0 0',offset:.12},
+      {opacity:1,offset:.8}, {opacity:0,translate:'0 -10px'}
+    ], 1700);
+    reveal.onfinish = reveal.oncancel = () => banner.remove();
+    flyToHud(bolt, hud, 180);
   }
 
   function awardAcademyXp(amount) {
@@ -1407,7 +1476,9 @@
     renderPlayerProgression();
     const current = Academy.getState();
     if (academyProgress?.levelUps?.length) {
-      showToast('Seviye ' + current.level + ' • Enerjin doldu!');
+      celebrateEnergy(current.level);
+      promptReadyRenovation(1850);
+      return;
     }
     promptReadyRenovation();
   }
@@ -2691,12 +2762,11 @@
       const image = document.createElement('img');
       image.className = 'drag-ghost-ball';
       image.src = item.type === 'coin'
-        ? DATA.coinChain.assets[item.level]
+        ? coinFaces[item.level]
         : itemSource(item.chainId, item.level);
       image.alt = '';
       image.draggable = false;
       content.appendChild(image);
-      addCoinLevel(content, item);
       ghost.appendChild(content);
     } else {
       ghost = document.createElement('div');
@@ -2871,14 +2941,23 @@
     startPointer(fromIndex, event);
   }
 
-  function addCoinLevel(container, item) {
-    if (item.type !== 'coin' || item.level < 2) return;
-    const badge = document.createElement('span');
-    badge.textContent = String(item.level);
-    badge.setAttribute('aria-hidden', 'true');
-    badge.style.cssText = 'position:absolute;right:1%;bottom:1%;z-index:3;pointer-events:none;display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:#15485b;color:white;border:1px solid #ffe08a;font:bold clamp(10px,3.2vw,14px)/1 sans-serif';
-    container.appendChild(badge);
-  }
+  // Keep the original embossed rim, with a different star layout for each tier.
+  const coinFaces = [null, DATA.coinChain.assets[1],
+    [[21.5,30],[42.5,30]],
+    [[32,19],[21,37],[43,37]],
+    [[32,16],[18,30],[46,30],[32,44]]
+  ].map((stars, level) => {
+    if (level < 2) return stars;
+    const face = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="rim" x2=".28" y2="1"><stop stop-color="#fff9c4"/><stop offset=".4" stop-color="#ffd34c"/><stop offset=".7" stop-color="#f59717"/><stop offset="1" stop-color="#ffdc58"/></linearGradient><linearGradient id="face" x2=".3" y2="1"><stop stop-color="#b96011"/><stop offset=".36" stop-color="#ed9415"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs><circle cx="32" cy="34" r="28" stroke="#783916" stroke-width="2" fill="#b5620e"/><circle cx="32" cy="30" r="28" fill="url(#rim)" stroke="#8f4811" stroke-width="2"/><circle cx="32" cy="30" r="22" fill="url(#face)" stroke="#ffe993" stroke-width="2"/>';
+    const scale = [0, 1, .59, .55, .51][level];
+    const symbols = stars.map(([x,y]) =>
+      '<g transform="translate(' + x + ' ' + y + ') scale(' + scale + ')">' +
+      '<path d="M0 -17 5 -6 17 -4 8 5 10 17 0 11 -11 17 -9 5 -18 -4 -5 -6Z" stroke="#8a400b" stroke-width="3" stroke-linejoin="round" fill="#fff095"/>' +
+      '<path d="M0 0 0 -14 4 -5 14 -3Z M0 0 8 13 0 9 -9 13Z" fill="#ffbb21"/>' +
+      '<path d="M-13 -3 -4 -5 0 -13" stroke="#fff" fill="none" stroke-width="2.5"/></g>'
+    ).join('');
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(face + symbols + '</svg>');
+  });
 
   function startPointer(fromIndex, event) {
     const item = state.cells[fromIndex];
@@ -3215,6 +3294,7 @@
           Progression.adjustEconomy({ coins: DATA.coinChain.level4Reward });
           renderEconomy();
           showToast(`+${DATA.coinChain.level4Reward} altın`);
+          celebrateCoin(toCell);
         }
         saveBoardState();
         if (selectedCellIndex === fromIndex || selectedCellIndex === toIndex) {
@@ -3313,7 +3393,7 @@
       if (item) {
         const image = document.createElement('img');
         image.src = item.type === 'coin'
-          ? DATA.coinChain.assets[item.level]
+          ? coinFaces[item.level]
           : itemSource(item.chainId, item.level);
         image.alt = '';
         image.draggable = false;
