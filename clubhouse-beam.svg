@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 80" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop stop-color="#371e15"/><stop offset=".24" stop-color="#77412a"/>
+      <stop offset=".85" stop-color="#502618"/><stop offset="1" stop-color="#321e13"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#25160f" stop-opacity=".85"/><stop offset=".1" stop-color="#542611" stop-opacity="0"/>
+      <stop offset=".9" stop-color="#542611" stop-opacity="0"/><stop offset="1" stop-color="#25160f" stop-opacity=".8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#oak)" d="M0 3L480 1V76L0 80Z"/>
+  <path fill="url(#shade)" d="M0 3L480 1V76L0 80Z"/>
+  <path stroke="#d89459" stroke-width="5" d="M1 4L479 2M4 71L475 69"/>
+  <path stroke="#be7746" opacity=".55" stroke-width="2" d="M0 12L312 9M350 12L480 10M0 63L170 64M287 63L480 60"/>
+  <text x="240" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="56" font-weight="900" textLength="445" lengthAdjust="spacingAndGlyphs" fill="#fff7d9" stroke="#32190d" stroke-width="5" paint-order="stroke">CHAMPION TOUR</text>
+</svg>
