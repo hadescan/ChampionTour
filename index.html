@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173f61">
   <title>Champion Tour — Futbol Birleştirme Prototipi</title>
   <link rel="stylesheet" href="style.css?v=cozy-reference-3">
-  <link rel="stylesheet" href="cozy-academy-production.css?v=kit-1">
+  <link rel="stylesheet" href="cozy-academy-production.css?v=energy-2">
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -139,9 +139,15 @@
           </span>
         </div>
       </div>
-      <button class="production-mode-control" id="productionModeControl" type="button"
+      <button class="production-mode-control" id="productionModeControl" type="button" aria-describedby="productionModeSummary"
         aria-label="Üretim enerji modunu değiştir" hidden>
-        <img data-ui-icon="energy" alt="" aria-hidden="true">
+        <svg class="energy-bolt" viewBox="0 0 40 42" aria-hidden="true">
+          <defs><linearGradient id="boltGold" x2="0" y2="1"><stop stop-color="#fffdd9"/><stop offset=".45" stop-color="#ffdf46"/><stop offset="1" stop-color="#ff9421"/></linearGradient></defs>
+          <path d="M16 3H34L24 17H35L9 39L16 23H5Z" fill="url(#boltGold)" stroke="#824113" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M16 3H34L24 17H35L9 39L16 23H5Z" fill="none" stroke="#fff1a4" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M17 6H28L16 13Z" fill="#fffde0"/>
+        </svg>
+        <span class="energy-label">Enerji</span>
         <strong id="productionModeValue">1</strong>
         <span id="productionModeSummary">1 enerji • Standart</span>
       </button>
