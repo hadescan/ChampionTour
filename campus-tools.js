@@ -78,7 +78,7 @@
 // Team palette for the bunting baked into the different campus textures.
 // Coordinates are normalized against the full sprite atlas, not the viewport.
 (() => {
-  const atlas = [[.249,.109,.352,.134],[.346,.099,.497,.124],[.474,.109,.495,.15],
+  const atlas = [[.005,.117,.016,.15],[.249,.109,.352,.134],[.346,.099,.497,.124],[.474,.109,.495,.15],
     [.336,.397,.365,.445],[.467,.39,.495,.443],[.595,.411,.641,.473],[.854,.117,.931,.158]];
   const sky = [[.33,.144,.43,.182],[.43,.161,.565,.196],[.66,.20,.79,.232],[.79,.18,.89,.219],[.89,.154,.984,.207]];
   const portrait = [[.65,.18,.67,.198],[.675,.184,.7,.202],[.705,.19,.748,.204],
@@ -95,7 +95,7 @@
         const pixels=patch.data;
         for(let i=0;i<pixels.length;i+=4){
           const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
-          if(red<139 || green<red*.63 || green>red*.98 || blue>green*.55) continue;
+          if(red<139 || green<red*.54 || green>red*.98 || blue>green*.55) continue;
           const white=Math.min(255,red*1.08);
           pixels[i]=white; pixels[i+1]=white; pixels[i+2]=white;
         }

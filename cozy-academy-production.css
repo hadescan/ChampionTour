@@ -2283,14 +2283,20 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
 .repair-floodlight-bases::before,.repair-floodlight-bases::after {clip-path:inset(19% 0 0)}
 .repair-layers:has(.repair-floodlights) .repair-floodlight-bases {display:none}
 .repair-layers .repair-stands-vip::before {content:none}
-.pitch-score {position:absolute;z-index:2;left:50.5%;bottom:52%;width:8.3%;height:10%;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#233d4a,#0b1923);border:.4cqh solid #6c7879;border-top-color:#c2cbca;border-radius:.55cqh;box-shadow:0 .35cqh .45cqh #37241088;color:#fff6cc;font:900 min(2.1cqw,4.5cqh)/1 monospace;transform:skewY(-3deg)}
-.pitch-score::before,.pitch-score::after {content:"";position:absolute;top:100%;height:65%;width:5%;background:linear-gradient(90deg,#42515a,#bcc3ba,#374651);left:13%}
-.pitch-score::after {left:82%}
+.pitch-score {position:absolute;z-index:2;left:80.2%;bottom:70.5%;width:8.4%;height:9%;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#233d4a,#0b1923);border:.4cqh solid #6c7879;border-top-color:#c2cbca;border-radius:.55cqh;box-shadow:0 .35cqh .45cqh #37241088;color:#fff6cc;font:900 min(2.1cqw,4.5cqh)/1 monospace;transform:skewY(2deg)}
+
+.repair-stands-roof {inset:auto;left:69.7%;top:25.7%;width:29%;height:20.5%;clip-path:none;background:transparent url("stand-canopy.png") center/100% 100% no-repeat;transform:skewY(2deg);z-index:1;filter:drop-shadow(0 .6cqh .3cqh #45211070)}
+#footballCampusVisual.renovation-step-stands-roof .pin-1 {left:70%;top:18%}
+.repair-stands-vip {top:34%;right:6%}
+.pitch-score {box-shadow:inset 0 0 0 .17cqh #0c121b,0 .55cqh .2cqh #342518a6;border-bottom:.65cqh solid #514439}
+
 @media(max-width:700px){
  #footballCampusVisual .repair-floodlights::before,#footballCampusVisual .repair-floodlight-bases::before {left:58%;bottom:67%;width:37%;height:16%}
  #footballCampusVisual .repair-floodlights::after,#footballCampusVisual .repair-floodlight-bases::after {left:96%;bottom:59%;width:40%;height:18%}
- #footballCampusVisual .repair-stands-vip {top:27%;right:9%;font-size:2cqw}
- #footballCampusVisual .pitch-score {left:64%;bottom:75%;width:17%;height:4.7%;font-size:4.5cqw;transform:skewY(7deg)}
+ #footballCampusVisual .repair-stands-roof {left:59%;top:18.4%;width:42%;height:12.6%;transform:skewY(8deg)}
+ #footballCampusVisual.renovation-step-stands-roof .pin-1 {left:78%;top:11%}
+ #footballCampusVisual .repair-stands-vip {top:25%;right:9%;font-size:2cqw}
+ #footballCampusVisual .pitch-score {left:72%;bottom:79.1%;width:15%;height:4.6%;font-size:4cqw;transform:skewY(7deg)}
 }
 .campus-academy-art .pitch-score {border-width:1px;font-size:2cqw}
 .game-header .level-copy #xpValue[data-max] {font-size:10px;letter-spacing:0}
