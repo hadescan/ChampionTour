@@ -1190,12 +1190,14 @@
   }
 
   function closeSportsCampus() {
+    stopReveal();
 
     document.getElementById('sportsCampusOverlay').hidden = true;
     document.body.classList.remove('campus-open');
   }
 
   function showCampusMap() {
+    stopReveal();
     document.querySelector('.sports-campus-screen').hidden = false;
     document.getElementById('footballRenovationScreen').hidden = true;
   }
@@ -1272,7 +1274,46 @@
     scene.appendChild(layers);
   }
 
+  let activeReveal = null;
+  function stopReveal() {
+    if (!activeReveal) return;
+    clearTimeout(activeReveal.timer);
+    activeReveal.remove();
+    activeReveal = null;
+  }
+
+  function replayFacility(index) {
+    const scene = document.getElementById('footballCampusVisual');
+    const facility = Academy.getState().facilityProgress[index];
+    if (facility?.status !== 'completed') return;
+    stopReveal();
+    const steps = Academy.FOOTBALL_RENOVATIONS;
+    const first = steps.findIndex(step => step.facility === facility.name);
+    const end = first + facility.total;
+    const wrap = document.createElement('div');
+    wrap.className = 'facility-reveal';
+    wrap.dataset.area = index;
+    const caption = index === 5 ? 'Akademi' : facility.name;
+    wrap.innerHTML = '<div class="reveal-view reveal-new"></div>' +
+      '<div class="reveal-old"><div class="reveal-view"></div></div>' +
+      '<span class="reveal-edge"></span><strong role="status"></strong>' +
+      '<button type="button" aria-label="Animasyonu kapat">×</button>';
+    drawRepairs(wrap.querySelector('.reveal-new'), end + 1);
+    drawRepairs(wrap.querySelector('.reveal-old .reveal-view'), index === 5 ? 1 : first + 1);
+    const title = wrap.querySelector('strong');
+    title.textContent = caption + ' · Önce';
+    wrap.querySelector('button').onclick = stopReveal;
+    activeReveal = wrap;
+    scene.appendChild(wrap);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wrap.timer = setTimeout(() => {
+      title.textContent = caption + ' tamamlandı!';
+      wrap.timer = setTimeout(stopReveal, reduced ? 1500 : 1600);
+    }, reduced ? 1100 : 2950);
+  }
+
   function renderFootballRenovation() {
+    stopReveal();
     const academyState = Academy.getState();
     const renovation = academyState.nextRenovation;
     const actionPanel = document.getElementById('renovationActionPanel');
@@ -1300,12 +1341,30 @@
       .forEach((step) => campusVisual.classList.add(`renovation-step-${step.id}`));
     document.getElementById('renovationLevelValue').textContent =
       `${academyState.appliedLevel} / ${academyState.maxLevel}`;
-    facilityStrip.innerHTML = academyState.facilityProgress.map((facility) =>
-      `<span class="facility-progress-item is-${facility.status}">` +
-        `<i aria-hidden="true">${facility.status === 'completed' ? '✓' : facility.completed + 1}</i>` +
-        `<span><strong>${facility.name}</strong><small>${facility.completed}/${facility.total}</small></span>` +
-      `</span>`
-    ).join('');
+    facilityStrip.innerHTML = academyState.facilityProgress.map(facility => {
+      const done = facility.status === 'completed';
+      const tag = done ? 'button' : 'span';
+      const attrs = done ? 'type="button" title="Yenilemeyi tekrar izle"' : '';
+      return `<${tag} ${attrs} class="facility-progress-item is-${facility.status}">` +
+        `<i aria-hidden="true">${done ? '▶' : facility.completed + 1}</i>` +
+        `<span><strong>${facility.name}</strong><small>${facility.completed}/${facility.total}${done ? ' · İzle' : ''}</small></span>` +
+        `</${tag}>`;
+    }).join('');
+    let lastCompleted = -1;
+    academyState.facilityProgress.forEach((facility, index) => {
+      if (facility.status !== 'completed') return;
+      lastCompleted = index;
+      facilityStrip.children[index].onclick = () => replayFacility(index);
+    });
+    if (lastCompleted >= 0) {
+      const key = 'championTour.football.reveal.v1';
+      try {
+        if (Number(localStorage.getItem(key) || 0) < lastCompleted + 1) {
+          replayFacility(lastCompleted);
+          localStorage.setItem(key, String(lastCompleted + 1));
+        }
+      } catch { replayFacility(lastCompleted); }
+    }
 
     if (academyState.completed) {
       document.getElementById('footballRenovationSubtitle').textContent =
