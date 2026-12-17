@@ -2037,7 +2037,8 @@ html body, html body *, html body *::before, html body *::after {
   --seats:polygon(69% 40%,99% 42%,100% 54%,69% 49%);
   --stand-top:polygon(68% 27%,100% 27%,100% 41%,68% 39%);
   --garden:polygon(0 47%,48% 47%,48% 54%,0 66%);
-  --goal:polygon(3% 64%,20% 61%,22% 88%,3% 88%,3% 64%,75% 44%,90% 44%,90% 60%,75% 60%,75% 44%);
+  --near-net:polygon(3% 81%,6.5% 60%,12% 60%,21% 65%,21% 89%,13% 92%);
+  --far-net:polygon(73.8% 60%,74.4% 47%,76.5% 44%,86% 45%,87% 56%,86% 62%,82% 62%);
   --flag-x:36.9%;--flag-base:25.5%;
 }
 #footballCampusVisual {--original:url("assets/campus-scenes-old.png");background:var(--original) 0 0 /var(--scene-size) no-repeat;filter:none;}
@@ -2059,7 +2060,17 @@ html body, html body *, html body *::before, html body *::after {
 .repair-pitch-drainage {clip-path:var(--pitch);filter:sepia(.95) brightness(.83);opacity:.42;}
 .repair-pitch-base {clip-path:var(--pitch);background:repeating-linear-gradient(168deg,#b69962bf 0 3cqh,#c4a574bf 3cqh 6cqh);}
 .repair-pitch-grass {clip-path:var(--pitch);filter:saturate(.82);background:repeating-linear-gradient(165deg,#83ad40 0 5cqh,#91b74a 5cqh 10cqh);}
-.repair-goals {clip-path:var(--goal);}
+/* Resolve both goal footprints after the stand, garden and pitch are painted.
+   Each footprint covers the union of the old and new posts and nets. */
+.repair-goals {display:none}
+.repair-layers {--net-scene:var(--original,url("assets/campus-scenes-old.png"))}
+.repair-layers:has(> .repair-goals) {--net-scene:var(--finished)}
+.repair-layers::before,.repair-layers::after {
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:var(--net-scene) 0 0 /var(--scene-size) no-repeat;
+}
+.repair-layers::before {clip-path:var(--near-net)}
+.repair-layers::after {clip-path:var(--far-net)}
 .repair-pitch-lines {clip-path:var(--pitch);}
 .repair-pitch-irrigation {clip-path:var(--pitch);filter:saturate(1.26);}
 .repair-main-path {clip-path:polygon(27% 100%,100% 74%,100% 100%);}
@@ -2129,7 +2140,8 @@ html body, html body *, html body *::before, html body *::after {
   --seats:polygon(59% 24%,100% 29%,100% 40%,59% 32%);
   --garden:polygon(0 28%,55% 28%,55% 33%,0 42%);
   --pitch:polygon(0 41%,52% 32%,100% 43%,100% 67%,38% 87%,0 72%);
-  --goal:polygon(5% 37%,26% 35%,26% 47%,5% 47%,5% 37%,75% 63%,100% 61%,100% 73%,75% 76%,75% 63%);
+  --near-net:polygon(78% 76%,81% 67%,95% 62%,99% 64%,99% 70%,84% 76%,78% 76%);
+  --far-net:polygon(12% 42%,13% 37%,25% 35%,26% 40%,14% 43%);
   --flag-x:34.2%;--flag-base:13.3%;
  }
  #footballCampusVisual .repair-clubhouse-walls {mask-image:linear-gradient(transparent 19%,black 24%);}
