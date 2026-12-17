@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 104" preserveAspectRatio="none">
+  <defs>
+    <path id="arch" d="M18 92 Q120 -30 222 92"/>
+    <text id="name" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="21" letter-spacing="1">
+      <textPath xlink:href="#arch" startOffset="50%" text-anchor="middle">CHAMPION TOUR</textPath>
+    </text>
+  </defs>
+  <use xlink:href="#name" y="3" fill="#fff2cc" opacity=".8"/>
+  <use xlink:href="#name" fill="#502711"/>
+</svg>

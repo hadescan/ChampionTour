@@ -2074,18 +2074,18 @@ html body, html body *, html body *::before, html body *::after {
 }
 .repair-part.repair-academy-sign {
   /* Centre on the stone arch in the landscape artwork. */
-  left:29.3%;top:37.2%;transform:translate(-50%,-50%) rotate(-1deg);
-  width:8.6%;height:4.5%;
+  left:29.55%;top:39.8%;transform:translate(-50%,-50%) rotate(-1deg);
+  width:4.5%;height:4.35%;
   border:0;border-radius:0;box-shadow:none;overflow:visible;
-  background:transparent url("clubhouse-plaque.svg") center/contain no-repeat;
-  filter:drop-shadow(0 .24cqh .14cqh #39190699);
+  background:transparent url("clubhouse-inscription.svg") center/100% 100% no-repeat;
+  filter:none;
 }
 #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:22%}
 @media(max-width:700px) {
   /* The portrait scene has a separate gabled porch. */
   #footballCampusVisual .repair-academy-sign {
-    left:30.9%;top:23.25%;width:17%;height:2.8%;
-    transform:translate(-50%,-50%) skewY(-5deg);
+    left:30.75%;top:24.35%;width:11.1%;height:3.2%;
+    transform:translate(-50%,-50%) rotate(-9deg);
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
 }
