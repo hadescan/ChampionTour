@@ -51,7 +51,8 @@
     return null;
   }
   const names = {gems:'elmas',energy:'enerji',coins:'altın'};
-  const icon = id => '<img alt="'+names[id]+'" src="'+window.ChampionTour.GameData.uiIcons[id]+'">';
+  const artwork = {energy:'energy',gems:'gem',coins:'coin'};
+  const icon = id => '<img alt="'+names[id]+'" src="assets/CozyAcademy/Full/UI/HUD/V3/'+artwork[id]+'.png">';
   const amounts = reward => Object.entries(reward).map(([id,n]) =>
     '<span class="dr-value">'+icon(id)+n+'</span>').join('');
   const chestArt = '<img class="dr-chest" alt="" src="assets/icons/academy-chest.svg">';
