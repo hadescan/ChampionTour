@@ -59,10 +59,8 @@ window.ChampionTour.AcademyProgression = (function () {
         DATA.academyEconomy.renovations[Math.max(0, state.level - 2)]?.totalXp || 0
       ) + state.xp)
     );
-    state.appliedLevel = Math.max(
-      1,
-      Math.min(state.level, Math.floor(Number(saved.appliedLevel) || 1))
-    );
+    // Backfill earned upgrades without charging existing saves.
+    state.appliedLevel = state.level;
     state.activeAcademyId = String(saved.activeAcademyId || 'football');
     if (state.level === MAX_LEVEL) state.xp = 0;
     save();
@@ -121,23 +119,7 @@ window.ChampionTour.AcademyProgression = (function () {
 
   function getState() {
     const required = xpRequired();
-    const pendingRenovations = Math.max(0, state.level - state.appliedLevel);
-    const completed = state.appliedLevel >= MAX_LEVEL;
-    const nextBalance = DATA.academyEconomy.renovations[state.appliedLevel - 1] || null;
-    const economy = window.ChampionTour.Progression?.getEconomy?.() || { coins: 0 };
-    const renovationDefinition = pendingRenovations > 0
-      ? FOOTBALL_RENOVATIONS[state.appliedLevel - 1]
-      : null;
-    const nextRenovation = renovationDefinition && nextBalance
-      ? {
-          ...renovationDefinition,
-          requiredTotalXp: nextBalance.totalXp,
-          coinCost: nextBalance.coins,
-          remainingXp: Math.max(0, nextBalance.totalXp - state.totalXp),
-          remainingCoins: Math.max(0, nextBalance.coins - economy.coins),
-          affordable: state.totalXp >= nextBalance.totalXp && economy.coins >= nextBalance.coins
-        }
-      : null;
+    const completed = state.level === MAX_LEVEL;
     return {
       level: state.level,
       maxLevel: MAX_LEVEL,
@@ -146,12 +128,9 @@ window.ChampionTour.AcademyProgression = (function () {
       xpToNext: required,
       progress: required ? Math.min(1, state.xp / required) : 1,
       appliedLevel: state.appliedLevel,
-      pendingRenovations,
-      pendingUpgrades: pendingRenovations,
       completed,
       activeAcademyId: state.activeAcademyId,
       nextWorld: completed ? 'basketball' : null,
-      nextRenovation,
       facilityProgress: getFacilityProgress()
     };
   }
@@ -168,29 +147,12 @@ window.ChampionTour.AcademyProgression = (function () {
       if (state.xp < required) continue;
       state.xp = 0;
       state.level += 1;
+      state.appliedLevel = state.level;
       levelUps.push(state.level);
     }
     if (state.level === MAX_LEVEL) state.xp = 0;
     save();
     return { levelUps, state: getState() };
-  }
-
-  function applyNextRenovation() {
-    if (state.appliedLevel >= state.level || state.appliedLevel >= MAX_LEVEL) {
-      return null;
-    }
-    const balance = DATA.academyEconomy.renovations[state.appliedLevel - 1];
-    if (!balance || state.totalXp < balance.totalXp) return null;
-    const economy = window.ChampionTour.Progression.adjustEconomy({ coins: -balance.coins });
-    if (!economy) return null;
-    const renovation = {
-      ...FOOTBALL_RENOVATIONS[state.appliedLevel - 1],
-      requiredTotalXp: balance.totalXp,
-      coinCost: balance.coins
-    };
-    state.appliedLevel += 1;
-    save();
-    return { renovation, state: getState() };
   }
 
   function setActiveAcademy(id) {
@@ -208,7 +170,6 @@ window.ChampionTour.AcademyProgression = (function () {
     ACADEMIES,
     FOOTBALL_RENOVATIONS,
     addXp,
-    applyNextRenovation,
     getAcademies,
     getState,
     setActiveAcademy
