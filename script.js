@@ -1488,8 +1488,8 @@
     flyToHud(coin, document.getElementById('coinValue'), 0);
   }
 
-  function celebrateEnergy(level) {
-    const message = 'Seviye ' + level + ' • Enerjin doldu!';
+  function celebrateEnergy(level, gems) {
+    const message = 'Seviye ' + level + ' · Enerjin doldu!' + (gems ? ' +' + gems + ' elmas' : '');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       showToast(message);
       return;
@@ -1522,8 +1522,15 @@
   }
 
   function awardAcademyXp(amount) {
+    const firstCost = Academy.getState().xpToNext;
     const progress = Academy.addXp(amount);
     if (progress.levelUps.length) {
+      // Academy XP costs rise by 15 for each additional level in one delivery.
+      const gems = progress.levelUps.reduce((total, _, i) =>
+        total + Math.max(1, Math.floor((firstCost + 15 * i) / 75)), 0);
+      const balance = Progression.adjustEconomy({ gems });
+      progress.gemReward = balance ? gems : 0;
+      if (balance) document.getElementById('gemValue').textContent = String(balance.gems);
       state.energy = Math.max(state.energy, MAX_ENERGY);
       state.nextEnergyAt = null;
       saveEnergy();
@@ -1537,7 +1544,7 @@
     renderPlayerProgression();
     const current = Academy.getState();
     if (academyProgress?.levelUps?.length) {
-      celebrateEnergy(current.level);
+      celebrateEnergy(current.level, academyProgress.gemReward);
       promptReadyRenovation(1850);
       return;
     }

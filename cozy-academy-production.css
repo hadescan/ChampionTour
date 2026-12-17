@@ -2073,16 +2073,16 @@ html body, html body *, html body *::before, html body *::after {
   box-shadow:0 .4cqh .5cqh #33271877;border-radius:1cqh;
 }
 .repair-part.repair-academy-sign {
-  inset:auto;left:29.4%;bottom:44.7%;width:12%;height:23.7%;
+  inset:auto;left:29.4%;bottom:59.05%;width:9.8%;height:7.6%;
   transform:translateX(-50%) skewY(-1.5deg);
   border:0;border-radius:0;box-shadow:none;
-  background:transparent url("clubhouse-entry.png") center/100% 100% no-repeat;
-  filter:saturate(.86) brightness(.96) drop-shadow(.18cqw .22cqh .27cqh #40241466);
+  background:transparent url("clubhouse-stone.png") center/100% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 7% 94%,transparent);
 }
 #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:22%}
 @media(max-width:700px) {
   #footballCampusVisual .repair-academy-sign {
-    left:30.6%;bottom:67.4%;width:22%;height:15.8%;
+    left:30.6%;bottom:74.4%;width:17.5%;height:4.6%;
     transform:translateX(-50%) skewY(-5deg);
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
