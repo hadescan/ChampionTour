@@ -2283,20 +2283,43 @@ main.game .game-header {grid-template-columns:minmax(0,1.72fr) minmax(0,.82fr) m
 .repair-floodlight-bases::before,.repair-floodlight-bases::after {clip-path:inset(19% 0 0)}
 .repair-layers:has(.repair-floodlights) .repair-floodlight-bases {display:none}
 .repair-layers .repair-stands-vip::before {content:none}
-.pitch-score {position:absolute;z-index:2;left:78.6%;bottom:69.7%;width:8.4%;height:9%;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#233d4a,#0b1923);border:.4cqh solid #6c7879;border-top-color:#c2cbca;border-radius:.55cqh;box-shadow:0 .35cqh .45cqh #37241088;color:#fff6cc;font:900 min(2.1cqw,4.5cqh)/1 monospace;transform:skewY(3deg)}
+.pitch-score {position:absolute;z-index:2;left:79.7%;bottom:72.8%;width:8.4%;height:8.1%;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#233d4a,#0b1923);border:.4cqh solid #6c7879;border-top-color:#c2cbca;border-radius:.55cqh;box-shadow:0 .35cqh .45cqh #37241088;color:#fff6cc;font:900 min(2.1cqw,4.5cqh)/1 monospace;transform:skewY(4.6deg)}
 
-.repair-stands-roof {inset:auto;left:69%;top:26.4%;width:27.6%;height:22%;clip-path:none;background:transparent url("stand-canopy.png") center/100% 100% no-repeat;transform:skewY(5deg) scaleX(-1);z-index:1;filter:drop-shadow(0 .6cqh .3cqh #45211070)}
+/* Project a single roof plane along the two stairways. The front fascia
+   follows the rows, while the posts below it stay vertical. */
+.repair-stands-roof {
+  --depth:9cqh;--rake:-46deg;--slope:4.6deg;
+  inset:auto;left:69.9%;top:32.2%;width:24.1%;height:15.6%;
+  clip-path:none;overflow:visible;z-index:1;transform-origin:0 0;
+  transform:skewY(var(--slope));
+  background:linear-gradient(#442315aa,transparent 46%),
+    linear-gradient(90deg,#462718,#ac7041 42%,#4a2512) 2.6% 0/2% 100% no-repeat,
+    linear-gradient(90deg,#462718,#ac7041 42%,#4a2512) 98% 0/2% 100% no-repeat;
+}
+.repair-stands-roof::before {
+  content:"";position:absolute;left:0;bottom:100%;width:100%;height:var(--depth);
+  transform-origin:0 100%;transform:skewX(var(--rake));
+  background:linear-gradient(#ffc88640,#71220826),url("stand-canopy.png") 50% 22.8%/130% 1000% no-repeat;
+  border-top:.55cqh solid #db8548;border-right:.38cqw solid #7b381a;
+  border-radius:.3cqh;box-shadow:.1cqw .72cqh #542613;
+}
+.repair-stands-roof::after {
+  content:"";position:absolute;inset:0 0 auto;height:26%;
+  background:linear-gradient(#482310,#85502b 19%,#37190c 38%,#764124 50%,#381b0d);
+  clip-path:polygon(0 0,100% 0,100% 36%,98% 36%,96% 100%,96% 36%,4% 36%,4% 100%,2% 36%,0 36%);
+}
+
 #footballCampusVisual.renovation-step-stands-roof .pin-1 {left:70%;top:18%}
-.repair-stands-vip {top:34%;right:6%}
+.repair-stands-vip {top:38.7%;right:8%}
 .pitch-score {box-shadow:inset 0 0 0 .17cqh #0c121b,0 .55cqh .2cqh #342518a6;border-bottom:.65cqh solid #514439}
 
 @media(max-width:700px){
  #footballCampusVisual .repair-floodlights::before,#footballCampusVisual .repair-floodlight-bases::before {left:57%;bottom:67%;width:23%;height:19%}
  #footballCampusVisual .repair-floodlights::after,#footballCampusVisual .repair-floodlight-bases::after {left:96%;bottom:59%;width:25%;height:21%}
- #footballCampusVisual .repair-stands-roof {left:58.5%;top:18.5%;width:43%;height:16.8%;transform:skewY(9deg) scaleX(-1)}
+ #footballCampusVisual .repair-stands-roof {left:58.5%;top:22.6%;width:36%;height:11%;--depth:4.7cqh;--rake:-34deg;--slope:12deg}
  #footballCampusVisual.renovation-step-stands-roof .pin-1 {left:78%;top:11%}
- #footballCampusVisual .repair-stands-vip {top:25%;right:9%;font-size:2cqw}
- #footballCampusVisual .pitch-score {left:72%;bottom:78.6%;width:15%;height:4.6%;font-size:4cqw;transform:skewY(7deg)}
+ #footballCampusVisual .repair-stands-vip {top:29%;right:9%;font-size:2cqw}
+ #footballCampusVisual .pitch-score {left:72%;bottom:79.4%;width:15%;height:4.6%;font-size:4cqw;transform:skewY(7deg)}
 }
 .campus-academy-art .pitch-score {border-width:1px;font-size:2cqw}
 .game-header .level-copy #xpValue[data-max] {font-size:10px;letter-spacing:0}
