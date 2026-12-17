@@ -2073,29 +2073,17 @@ html body, html body *, html body *::before, html body *::after {
   box-shadow:0 .4cqh .5cqh #33271877;border-radius:1cqh;
 }
 .repair-part.repair-academy-sign {
-  inset:0;border:0;border-radius:0;box-shadow:none;background:none;
-}
-.repair-academy-sign::before {
-  content:"";position:absolute;
-  left:29.55%;top:37.2%;width:11.8%;height:8.4%;
-  transform:translate(-50%,-50%) rotate(-1deg);
-  background:url("clubhouse-stone.png") center/100% 100% no-repeat;
-  filter:drop-shadow(0 .38cqh .21cqh #421d11ad);
-}
-/* Bring the existing canopy and hanging flowers in front of the two joints. */
-.repair-academy-sign::after {
-  content:"";position:absolute;inset:0;
-  background:var(--finished) 0 0 /var(--scene-size) no-repeat;
-  clip-path:polygon(22% 33%,37% 33%,37% 42%,34.7% 42%,34.9% 38%,34.65% 37%,34.8% 36%,34.1% 35.7%,33.9% 35%,32% 34.6%,27% 34.7%,25.6% 35%,25.1% 35.9%,24.25% 36.3%,24.45% 37.2%,24.15% 38%,24.35% 39.1%,24% 42%,22% 42%);
+  inset:auto;left:29.4%;bottom:44.7%;width:12%;height:23.7%;
+  transform:translateX(-50%) skewY(-1.5deg);
+  border:0;border-radius:0;box-shadow:none;
+  background:transparent url("clubhouse-entry.png") center/100% 100% no-repeat;
+  filter:saturate(.86) brightness(.96) drop-shadow(.18cqw .22cqh .27cqh #40241466);
 }
 #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:22%}
 @media(max-width:700px) {
-  #footballCampusVisual .repair-academy-sign::before {
-    left:30.7%;top:23.7%;width:19.8%;height:5.1%;
-    transform:translate(-50%,-50%) skewY(-6deg);
-  }
-  #footballCampusVisual .repair-academy-sign::after {
-    clip-path:polygon(19% 20%,42% 20%,42% 26%,39.5% 26%,39.2% 23%,39.6% 22.7%,37% 22.25%,31% 21%,26% 22.25%,23.6% 23.2%,22.1% 23.6%,22.4% 24%,22% 24.5%,22.2% 25.2%,21.8% 26.5%,19% 26.5%);
+  #footballCampusVisual .repair-academy-sign {
+    left:30.6%;bottom:67.4%;width:22%;height:15.8%;
+    transform:translateX(-50%) skewY(-5deg);
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
 }
