@@ -2073,8 +2073,8 @@ html body, html body *, html body *::before, html body *::after {
   box-shadow:0 .4cqh .5cqh #33271877;border-radius:1cqh;
 }
 .repair-part.repair-academy-sign {
-  inset:auto;left:29.4%;bottom:59.05%;width:9.8%;height:7.6%;
-  transform:translateX(-50%) skewY(-1.5deg);
+  inset:auto;left:29.5%;top:37.65%;width:7.45%;height:6.65%;
+  transform:translate(-50%,-50%) skewY(-3.6deg);
   border:0;border-radius:0;box-shadow:none;
   background:transparent url("clubhouse-stone.png") center/100% 100% no-repeat;
   mask-image:linear-gradient(90deg,transparent,#000 7% 94%,transparent);
@@ -2082,8 +2082,8 @@ html body, html body *, html body *::before, html body *::after {
 #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:22%}
 @media(max-width:700px) {
   #footballCampusVisual .repair-academy-sign {
-    left:30.6%;bottom:74.4%;width:17.5%;height:4.6%;
-    transform:translateX(-50%) skewY(-5deg);
+    left:30.65%;top:23.55%;width:15.2%;height:4.25%;
+    transform:translate(-50%,-50%) skewY(-8deg);
   }
   #footballCampusVisual.renovation-step-academy-sign .pin-0 {top:8%;left:16%}
 }
