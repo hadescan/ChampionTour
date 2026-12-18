@@ -34,7 +34,7 @@
   const next=id=>valid(id+1);
   function icon(id){
     const family=Math.floor(id/10), rank=id%10;
-    if(family===2)return '<img draggable="false" alt="" src="assets/kit-trophy-'+rank+'.png">';
+    if(family===2)return '<img draggable="false" alt="" '+(rank===3?'style="filter:sepia(1) saturate(3.6) brightness(1.12)"':'')+' src="assets/kit-trophy-'+Math.min(rank+1,3)+'.png">';
     const c=colors[family][rank];
     return `<svg viewBox="0 0 64 64" aria-hidden="true" fill="${c}" stroke="#422317" stroke-width="2.4" stroke-linejoin="round">${family===0?
       '<circle cx="32" cy="32" r="28"/><g fill="none" transform="rotate(-24 32 32)"><path d="M4 32H60M32 4V60M12 12Q38 32 12 52M52 12Q26 32 52 52"/></g><ellipse cx="22" cy="16" rx="11" ry="6" fill="#fff5" stroke="none"/>':
@@ -81,7 +81,8 @@
       const f=makers.indexOf(i), maker=f>=0;
       const item=maker?[1,13,23][f]:id;
       const title=maker?['Top üret','Forma üret','Madalya üret'][f]:id===null?'Boş kare':label(id);
-      return `<button data-cell="${i}" aria-label="${title}" class="${maker?'maker':''} ${selected===i?'chosen':selected>=0&&id===s.cells[selected]&&next(id)?'pair':''}">${item===null?'':icon(item)}${maker?'<b>⚡</b>':''}</button>`;
+      const art=f===2?'<img alt="" draggable="false" src="assets/kit-trophy-0.png">':item===null?'':icon(item);
+      return `<button data-cell="${i}" aria-label="${title}" class="${maker?'maker':''} ${selected===i?'chosen':selected>=0&&id===s.cells[selected]&&next(id)?'pair':''}">${art}${maker?'<b>⚡</b>':''}</button>`;
     }).join('');
     $('hNote').textContent=notice||(selected>=0?label(s.cells[selected])+' · '+(next(s.cells[selected])?'Aynısını seç veya üzerine sürükle.':'Son seviye'):'⚡ ile üret. Aynı iki eşyayı birleştir.');
     $('hSell').disabled=selected<0;
