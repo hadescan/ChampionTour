@@ -103,8 +103,8 @@
   let lastSale = null;
   let specialOrderCheckScheduled = false;
 
-  const kitArt = Object.freeze({
-    footballs: hoops ? null : 'football', equipment: 'hydration', training: hoops ? null : 'training', trophies: 'trophy'
+  const kitArt = Object.freeze(hoops ? {} : {
+    footballs: 'football', equipment: 'hydration', training: 'training', trophies: 'trophy'
   });
 
   function itemSource(chainId, level) {

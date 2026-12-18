@@ -32,7 +32,7 @@
   const chains={...data.chains}, producers={...data.producers};
   function kit(id,offset,name,producerName,description,items){
     const chain=chains[id], producer=producers[chain.producerId];
-    const art=i=>'hoop-'+(offset+i)+'.png';
+    const art=i=>id==='training' && i===0 ? 'jersey-locker.png' : 'hoop-'+(offset+i)+'.png';
     chains[id]={...chain,name,itemNames:[null,...items],assets:[null,...items.map((_,i)=>art(i+1))]};
     producers[producer.id]={...producer,name:producerName,description,artwork:art(0),artworks:[null,art(0),art(0),art(0)]};
   }
@@ -40,6 +40,10 @@
     ['Sokak Topu','Antrenman Topu','Lig Topu','Maç Topu','Yıldız Topu','Final Topu','Altın Basketbol Topu']);
   kit('training',8,'Basketbol Formaları','Forma Atölyesi','Basketbol forması üretir.',
     ['Antrenman Yeleği','Çaylak Forması','Takım Forması','Kaptan Forması','Yıldız Forması','MVP Forması','Şampiyon Forması']);
+  kit('equipment',16,'Basketbol Ekipmanları','Ayakkabı Atölyesi','Basketbol aksesuarları ve ayakkabıları üretir.',
+    ['Spor Çorabı','Ter Bilekliği','Dizlik','Sokak Ayakkabısı','Maç Ayakkabısı','MVP Ayakkabısı']);
+  kit('trophies',24,'Potalar ve Ödüller','Pota Atölyesi','Çember, pota ve basketbol ödülleri üretir.',
+    ['Fileli Çember','Antrenman Potası','Cam Pota','Bronz Basketbol Ödülü','Gümüş Basketbol Ödülü','Altın Basketbol Ödülü']);
   tour.GameData={...data,chains,producers};
   const content=tour.SportsContent;
   const court={
@@ -63,6 +67,8 @@
   document.querySelector('#facilityProgressStrip').setAttribute('aria-label','Basketbol tesisleri');
   const css=document.createElement('style');
   css.textContent=`
+  body.basketball-mode {--team-academy-sun:url("basket-court.png")}
+  body.basketball-mode .scene{background-image:url("basket-court.png");background-size:100% 100%;background-position:center}
   .basketball-mode #footballCampusVisual .court-renewal,
   .basketball-mode .court-renewal {position:absolute;inset:0;display:block;pointer-events:none;background:var(--team-campus-scenes-old,url(assets/campus-scenes-old.png)) 100% 0/202% 305%}
   .basketball-mode .court-renewal::before{content:'';position:absolute;inset:0;background:var(--team-campus-scenes,url(assets/campus-scenes.png)) 100% 0/202% 305%;clip-path:inset(0 0 0 calc(100% - var(--restored)))}
