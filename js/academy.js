@@ -3,19 +3,19 @@ window.ChampionTour = window.ChampionTour || {};
 window.ChampionTour.AcademyProgression = (function () {
   'use strict';
 
-  const STORAGE_KEY = 'championTour.prototype.academy.v2';
-  const LEGACY_STORAGE_KEY = 'championTour.prototype.academy.v1';
+  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.academy.v2';
+  const LEGACY_STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.academy.v1';
   const CONTENT = window.ChampionTour.SportsContent;
   const DATA = window.ChampionTour.GameData;
   const ACADEMIES = CONTENT.academies;
-  const FOOTBALL_RENOVATIONS = CONTENT.getAcademy('football').renovations;
+  const FOOTBALL_RENOVATIONS = CONTENT.getAcademy(window.ChampionTour.basketball ? 'basketball' : 'football').renovations;
   const MAX_LEVEL = FOOTBALL_RENOVATIONS.length + 1;
   const state = {
     level: 1,
     xp: 0,
     totalXp: 0,
     appliedLevel: 1,
-    activeAcademyId: 'football'
+    activeAcademyId: window.ChampionTour.basketball ? 'basketball' : 'football'
   };
 
   function xpRequired(level = state.level) {
@@ -40,7 +40,7 @@ window.ChampionTour.AcademyProgression = (function () {
           Number(legacy.level) || 1,
           Math.max(1, appliedCount + 1)
         ),
-        activeAcademyId: 'football'
+        activeAcademyId: window.ChampionTour.basketball ? 'basketball' : 'football'
       };
     } catch (error) {
       console.warn('Akademi ilerleme kaydı okunamadı.', error);

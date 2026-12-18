@@ -5,7 +5,7 @@ window.ChampionTour.ProducerProgression = (function () {
 
   const DATA = window.ChampionTour.GameData;
   const CONFIG = DATA.producerProgression;
-  const STORAGE_KEY = 'championTour.prototype.producerProgression.v2';
+  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.producerProgression.v2';
   const producerIds = Object.keys(DATA.producers);
   const chainMax = (chainId) => Math.min(
     DATA.absoluteMaxItemLevel,

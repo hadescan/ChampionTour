@@ -5,7 +5,7 @@ window.ChampionTour.Progression = (function () {
 
   const DATA = window.ChampionTour.GameData;
   const ProducerProgression = window.ChampionTour.ProducerProgression;
-  const STORAGE_KEY = 'championTour.prototype.progression.v1';
+  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.progression.v1';
   const legacyProducer = {
     level: 1,
     xp: 0,
