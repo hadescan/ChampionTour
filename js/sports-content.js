@@ -131,12 +131,12 @@ window.ChampionTour.SportsContent = (function () {
       renovations: Object.freeze([])
     }),
     Object.freeze({
-      id: 'baseball',
-      name: 'Baseball Academy',
-      shortName: 'Beyzbol',
-      icon: '⚾',
-      theme: 'baseball',
-      description: 'Vuruş ve saha eğitiminin yeni merkezi.',
+      id: 'handball',
+      name: 'Hentbol Akademisi',
+      shortName: 'Hentbol',
+      icon: '🤾',
+      theme: 'handball',
+      description: 'Hızlı paslar, sıçrayarak şutlar ve kaleci antrenmanları.',
       producer: null,
       chains: Object.freeze([]),
       renovations: Object.freeze([])
