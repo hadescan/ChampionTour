@@ -1430,7 +1430,8 @@
     actionButton.onclick = closeSportsCampus;
   }
 
-  function openSportsCampus(openRenovation = false) {
+  function openSportsCampus(openRenovation = false, menu = false) {
+    if (!menu && window.openTourPark) return window.openTourPark(Academy.getState(), hoops, openRenovation, () => openSportsCampus(false,true));
     renderCampusMap();
     const overlay = document.getElementById('sportsCampusOverlay');
     overlay.hidden = false;
