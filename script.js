@@ -1624,11 +1624,23 @@
     };
   }
 
+  function orderPriority({ full, partial, requirements }) {
+    // Each merge doubles the number of base items required.
+    const cost = requirements.reduce((sum, {level, quantity, available}) =>
+      sum + Math.max(0, quantity - available) * 2 ** (level - 1), 0);
+    return { group: full ? 0 : partial ? 1 : 2, cost };
+  }
+
+  function compareOrderPriority(a, b) {
+    return a.group - b.group || a.cost - b.cost || a.orderIndex - b.orderIndex;
+  }
+
   function updateOrderReadiness() {
     const orders = Progression.getOrders();
     const boardHighlights = new Map();
     const ordersStrip = document.getElementById('ordersStrip');
-    let newlyReadyOrder = false;
+    const ranked = [];
+    let promoted = false;
 
     document.querySelectorAll('.order-card').forEach((card) => {
       const orderIndex = Number(card.dataset.orderIndex);
@@ -1639,11 +1651,11 @@
         : { requirements: [], partial: false, full: false };
       card.classList.toggle('order-partial', readiness.partial && !readiness.full);
       card.classList.toggle('order-ready', readiness.full);
-      if (readiness.full && card.dataset.wasReady !== 'true') {
-        newlyReadyOrder = true;
-      }
+      const priority = orderPriority(readiness);
+      ranked.push({card, orderIndex, ...priority});
+      if (!presenting && priority.group < Number(card.dataset.previousGroup ?? 2)) promoted = true;
       card.dataset.wasReady = readiness.full ? 'true' : 'false';
-      card.style.order = readiness.full ? '0' : '1';
+      if (!presenting) card.dataset.previousGroup = String(priority.group);
       card.dataset.readiness = readiness.full
         ? 'full'
         : readiness.partial
@@ -1688,8 +1700,15 @@
       });
     });
 
-    if (newlyReadyOrder && ordersStrip) {
-      ordersStrip.scrollLeft = 0;
+    // Keep delivery targets fixed until their reward animation finishes.
+    if (ordersStrip?.querySelector('.order-presenting')) {
+      if (promoted) ordersStrip.dataset.pendingPromotion = 'true';
+    } else if (ordersStrip) {
+      ranked.sort(compareOrderPriority).forEach(({card}, rank) => {
+        card.style.order = String(rank);
+      });
+      if (promoted || ordersStrip.dataset.pendingPromotion) ordersStrip.scrollLeft = 0;
+      delete ordersStrip.dataset.pendingPromotion;
       updateOrdersScrollProgress();
     }
 
@@ -2081,6 +2100,7 @@
     }
 
     const nextCard = createOrderCard(nextOrder, index);
+    nextCard.style.order = currentCard.style.order;
     nextCard.classList.add('order-entering');
     currentCard.replaceWith(nextCard);
     window.setTimeout(() => nextCard.classList.remove('order-entering'), 260);
