@@ -263,14 +263,15 @@
 
   <script src="js/i18n.js?v=coins-1"></script>
   <script src="js/game-data.js?v=balance-1"></script>
-  <script src="js/production-rules.js?v=producer-mastery-1"></script>
-  <script src="js/producer-progression.js?v=mastery-guide-1"></script>
-  <script src="js/progression.js?v=balance-1"></script>
   <script src="js/sports-content.js?v=sprint-8-4-multi-producer"></script>
-  <script src="js/academy.js?v=rooftop-2"></script>
+  <script src="basketball.js?v=court-1"></script>
+  <script src="js/production-rules.js?v=producer-mastery-1"></script>
+  <script src="js/producer-progression.js?v=court-1"></script>
+  <script src="js/progression.js?v=court-1"></script>
+  <script src="js/academy.js?v=court-1"></script>
   <script src="js/audio.js"></script>
-  <script src="daily.js?v=gifts-2"></script>
-  <script src="script.js?v=rooftop-2"></script>
+  <script src="daily.js?v=court-1"></script>
+  <script src="script.js?v=court-1"></script>
   <dialog id="transferBox" class="tour-box">
     <form method="dialog"><button aria-label="Kapat">×</button></form>
     <h2>Kayıt aktar</h2>
@@ -290,45 +291,7 @@
     <p id="score" role="status"></p>
     <button class="tour-btn" id="shoot">Şut çek</button>
   </dialog>
-  <dialog id="hoops" aria-label="Basketbol Akademisi">
-<header><button id="hBack" onclick="this.closest('dialog').close()">‹ Kampüs</button><b id="hLevel"></b><b id="hEnergy"></b><b id="hCoins"></b></header>
-<div id="hScene"><strong>Basketbol Akademisi</strong><span id="hZone"></span></div>
-<section id="hOrders"></section>
-<section id="hGrid" aria-label="Basketbol tahtası"></section>
-<footer><span role="status" id="hNote"></span><button id="hSell">Sat</button></footer>
-<nav><button id="hShot">Şut çek · İsabet başına 3 ⚡</button><button id="hBuy">15 🪙 → 15 ⚡</button></nav>
-</dialog>
-<style>
-#hoops{margin:auto;padding:8px;border:3px solid #ffdb8b;border-radius:22px;background:linear-gradient(155deg,#194963,#102944);color:#fff5d6;width:min(96vw,52dvh,444px);max-width:98vw;max-height:98dvh;box-sizing:border-box;overflow:auto;font:700 clamp(11px,min(3.3vw,1.65dvh),15px)/1.2 "Fredoka",sans-serif;box-shadow:0 12px 50px #06112499}
-#hoops::backdrop{background:#0a2237d9}
-#hoops :is(header,nav,footer){display:flex;align-items:center;justify-content:space-between;gap:5px}
-#hoops button{display:grid;place-items:center;position:relative;font:inherit;color:inherit;border:1px solid #ffe8a4;border-radius:11px;padding:6px;background:linear-gradient(#26a68e,#09635d);box-shadow:inset 0 -3px #0002;cursor:pointer;touch-action:manipulation}
-#hoops button:active{filter:brightness(1.18)}
-#hoops button:disabled{opacity:.55}
-#hScene{position:relative;isolation:isolate;margin:6px 0;min-height:9dvh;display:flex;flex-direction:column;justify-content:end;padding:7px;border-radius:13px;overflow:hidden;background:url(assets/campus-scenes-old.png) 100% 0/202% 305%;text-shadow:0 2px 3px #071a26}
-#hScene:before,#hScene:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--team-campus-scenes,url(assets/campus-scenes.png)) 100% 0/202% 305%;clip-path:inset(0 0 0 calc(100% - var(--built)));transition:clip-path 1s}
-#hScene:after{background:linear-gradient(transparent,#10263cda);clip-path:none}
-#hScene strong{font:700 1.4em "DynaPuff HUD",sans-serif}
-#hOrders,#hGrid{display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
-#hoops #hOrders button{background:linear-gradient(#fff8df,#f9d594);color:#56321c;padding:4px}
-#hoops #hOrders .ready{background:linear-gradient(#3eb86b,#06614a);color:white}
-#hOrders span{display:flex;justify-content:center;gap:4px}
-#hOrders i{position:relative;width:min(10vw,5dvh,43px);aspect-ratio:1}
-#hOrders .got:after{content:'✓';position:absolute;right:-3px;top:0;color:white;background:#077854;border:1px solid;border-radius:50%;padding:0 2px}
-#hGrid{grid-template-columns:repeat(6,1fr);gap:3px;border:4px solid #fac679;background:#ffe6af;border-radius:15px;margin-top:7px;padding:3px;touch-action:none;user-select:none}
-#hoops #hGrid button{aspect-ratio:1;background:linear-gradient(135deg,#d3efe1,#91cbbb);border:0;min-width:0;min-height:0;padding:4%;touch-action:none;box-shadow:inset 0 2px 3px #265e623b}
-#hoops :is(svg,img){width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px #2a161f55)}
-#hoops #hGrid .maker{background:linear-gradient(#316780,#102e48);box-shadow:inset 0 -6px #c98736,inset 0 -9px #ffe893}
-#hGrid .maker :is(svg,img){height:80%}
-#hGrid b{position:absolute;bottom:0;right:0;background:#113c58;border-radius:50%;font-size:1.25em}
-#hoops #hGrid .chosen{background:#ffefaf;outline:3px solid #f99c19}
-#hoops #hGrid .pair{outline:2px solid #129b6a}
-#hoops footer{padding:5px 0;min-height:38px}
-#hoops nav button{flex:auto;padding:9px 2px}
-#hoops #hSell,#hoops #hBuy{background:linear-gradient(#d77e34,#9e421c);min-width:48px}
-</style>
+  <script src="campus-tools.js?v=court-1"></script>
 
-<script src="campus-tools.js?v=hoops-1"></script>
-<script src="basketball.js?v=hoops-2"></script>
 </body>
 </html>

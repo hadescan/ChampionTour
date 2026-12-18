@@ -2,6 +2,7 @@
   const el = id => document.getElementById(id);
   const keys = ['prototype.academy.v2','prototype.board.v2','prototype.progression.v1',
     'prototype.producerProgression.v2','prototype.energy.v1','daily.v1','football.reveal.v1','shots.v1','hoops.v1'].map(k=>'championTour.'+k);
+  keys.push(...keys.slice(0,7).map(k=>'basketball.'+k));
   const backup = 'championTour.previousSave';
   const snapshot = () => keys.map(k=>JSON.parse(localStorage.getItem(k)));
   const write = data => keys.forEach((key,i)=>data[i] == null ? localStorage.removeItem(key) : localStorage.setItem(key,JSON.stringify(data[i])));
@@ -40,7 +41,7 @@
         return value;
       });
       const level=data[0].level;
-      if(format!=='ChampionTour-1'||!Array.isArray(data)||(data.length!==keys.length&&data.length!==8)||
+      if(format!=='ChampionTour-1'||!Array.isArray(data)||![8,9,keys.length].includes(data.length)||
         !Number.isInteger(level)||level<1||level>30||
         !Array.isArray(data[1]?.cells)||data[1].cells.length!==63||
         !Array.isArray(data[2]?.orders)||!data[2].economy) throw Error();

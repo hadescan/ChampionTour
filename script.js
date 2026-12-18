@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  const hoops = !!window.ChampionTour.basketball;
   const BOARD_COLUMNS = 7;
   const BOARD_ROWS = 9;
   const CELL_COUNT = BOARD_COLUMNS * BOARD_ROWS;
@@ -23,8 +24,8 @@
   const MAX_ENERGY = 100;
   const PRODUCTION_COST = DATA.producer.energyCost;
   const REGEN_INTERVAL_MS = 2 * 60 * 1000;
-  const STORAGE_KEY = 'championTour.prototype.energy.v1';
-  const BOARD_STORAGE_KEY = 'championTour.prototype.board.v2';
+  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.energy.v1';
+  const BOARD_STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.board.v2';
   const SHADOW_SOURCE = 'assets/Football/shadow.png';
   const DRAG_THRESHOLD = 7;
   const PRODUCER_PRESS_MS = 120;
@@ -103,7 +104,7 @@
   let specialOrderCheckScheduled = false;
 
   const kitArt = Object.freeze({
-    footballs: 'football', equipment: 'hydration', training: 'training', trophies: 'trophy'
+    footballs: hoops ? null : 'football', equipment: 'hydration', training: hoops ? null : 'training', trophies: 'trophy'
   });
 
   function itemSource(chainId, level) {
@@ -1161,7 +1162,7 @@
     xpRing.style.setProperty('--xp-progress', String(academyState.progress));
     const levelCard = document.querySelector('.player-level-card');
     levelCard?.style.setProperty('--xp-fill', `${academyState.progress * 100}%`);
-    levelCard?.setAttribute('aria-label', `Football Academy seviye ${academyState.level}`);
+    levelCard?.setAttribute('aria-label', `${hoops ? "Basketbol Akademisi" : "Football Academy"} seviye ${academyState.level}`);
   }
 
   function renderAcademyWorld() {
@@ -1215,15 +1216,22 @@
     const progress = document.getElementById('campusProgressText');
     progress.replaceChildren();
     const summary = document.createElement('strong');
-    summary.textContent = 'Futbol ' + academyState.appliedLevel + '/' + academyState.maxLevel;
+    summary.textContent = (hoops ? 'Basketbol ' : 'Futbol ') + academyState.appliedLevel + '/' + academyState.maxLevel;
     const detail = document.createElement('span');
-    detail.textContent = !next ? 'Futbol Akademisi tamamlandı' :
+    detail.textContent = !next ? (hoops ? 'Basketbol Akademisi tamamlandı' : 'Futbol Akademisi tamamlandı') :
       'Sonraki seviye için ' + (academyState.xpToNext - academyState.xp) + ' XP';
     progress.append(summary, detail);
     closeButton.hidden = false;
     grid.innerHTML = '';
 
     Academy.getAcademies().forEach((academy) => {
+      const currentSport = academy.id === (hoops ? 'basketball' : 'football');
+      if (hoops && academy.id === 'football') academy = {...academy,status:'completed',description:'Futbol tahtasına dön'};
+      if (academy.id === 'basketball' && (hoops || academy.status === 'available')) {
+        const lv = hoops ? academyState.level : window.ChampionTour.hoopsLevel();
+        academy = {...academy,name:'Basketbol Akademisi',status:lv===30?'completed':hoops?'active':'available',
+          description:'Seviye '+lv+' / 30',progress:(lv-1)/29};
+      }
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `campus-academy-card is-${academy.status}`;
@@ -1237,22 +1245,24 @@
         `<span class="campus-academy-copy">` +
           `<small>${academy.status === 'completed' ? 'TAMAMLANDI' : academy.status === 'active' ? 'AKTİF AKADEMİ' : academy.status === 'available' ? 'YENİ AKADEMİ' : 'KİLİTLİ'}</small>` +
           `<strong>${academy.name}</strong>` +
-          `<span>${academy.id === 'football' ? (next ? 'Sırada ' + next.title.toLocaleLowerCase('tr-TR') : 'Tüm tesisler yenilendi') : academy.description}</span>` +
+          `<span>${currentSport ? (next ? 'Sırada ' + next.title.toLocaleLowerCase('tr-TR') : 'Tüm tesisler yenilendi') : academy.description}</span>` +
         `</span>` +
         `<span class="campus-card-status" aria-hidden="true">${academy.status === 'completed' ? '✓' : academy.status === 'locked' ? '🔒' : '›'}</span>` +
-        (academy.id === 'football'
+        (currentSport
           ? `<span class="campus-card-progress"><i style="width:${Math.round(academy.progress * 100)}%"></i></span>`
           : '');
       button.addEventListener('click', () => {
-        if (academy.id === 'football') {
+        if (currentSport) {
           renderFootballRenovation();
-        } else if (academy.status === 'available') {
-          window.ChampionTour.openBasketGym();
+        } else if (academy.id === 'basketball' || academy.id === 'football') {
+          const url = new URL(location.href);
+          url.searchParams.set('sport',academy.id);
+          location.assign(url.href);
         } else {
           showToast('Önce mevcut akademiyi tamamla');
         }
       });
-      if (academy.id === 'football') drawRepairs(button.querySelector('.campus-academy-art'), academyState.appliedLevel);
+      if (currentSport) drawRepairs(button.querySelector('.campus-academy-art'), academyState.appliedLevel);
       grid.appendChild(button);
     });
   }
@@ -1263,6 +1273,12 @@
     const layers = document.createElement('span');
     layers.className = 'repair-layers';
     layers.setAttribute('aria-hidden','true');
+    if (hoops) {
+      layers.classList.add('court-renewal');
+      layers.style.setProperty('--restored', (stage-1)/29*100+'%');
+      scene.appendChild(layers);
+      return;
+    }
     const steps = Academy.FOOTBALL_RENOVATIONS.slice(0, stage - 1);
     for (const step of steps) {
       const layer = document.createElement('span');
@@ -1361,7 +1377,7 @@
       facilityStrip.children[index].onclick = () => replayFacility(index);
     });
     if (lastCompleted >= 0) {
-      const key = 'championTour.football.reveal.v1';
+      const key = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.football.reveal.v1';
       try {
         if (Number(localStorage.getItem(key) || 0) < lastCompleted + 1) {
           replayFacility(lastCompleted);
@@ -1373,12 +1389,12 @@
     actionButton.disabled = false;
     if (academyState.completed) {
       document.getElementById('footballRenovationSubtitle').textContent =
-        'Dünya standartlarında, yaşayan ve ışıl ışıl bir futbol akademisi.';
+        hoops ? 'Basketbol Akademisi maça hazır.' : 'Dünya standartlarında, yaşayan ve ışıl ışıl bir futbol akademisi.';
       document.getElementById('renovationActionIcon').textContent = '🏆';
       document.getElementById('renovationActionKicker').textContent = 'AKADEMİ TAMAMLANDI';
       document.getElementById('renovationActionTitle').textContent = 'Şampiyonların evi hazır';
       document.getElementById('renovationActionDescription').textContent =
-        'Basketball Academy artık Spor Kampüsü ekranında açıldı.';
+        hoops ? 'Basketbol Akademisi tamamlandı.' : 'Basketbol Akademisi artık Spor Kampüsü ekranında açıldı.';
       actionButton.innerHTML = '<span>Spor Kampüsüne dön</span><small>Yeni akademiyi gör</small>';
       actionButton.onclick = () => {
         renderCampusMap();
@@ -3589,6 +3605,19 @@
       refresh() { renderEconomy(); renderEnergy(); GameAudio.play('reward'); }
     });
     createBoard();
+    if (hoops) {
+      const shots = document.createElement('button');
+      shots.className='tour-btn';
+      shots.textContent='Serbest atış';
+      shots.onclick=()=>window.ChampionTour.openBasketGym();
+      document.getElementById('campusCloseButton').before(shots);
+      window.ChampionTour.shotBonus=hits=>{
+        const amount=Math.max(0,Math.min(hits*3,MAX_ENERGY-state.energy));
+        state.energy+=amount;
+        if(state.energy>=MAX_ENERGY)state.nextEnergyAt=null;
+        saveEnergy();renderEnergy();return amount;
+      };
+    }
     document.getElementById('renovationExit').addEventListener('click', closeSportsCampus);
     document.getElementById('campusCloseButton').addEventListener(
       'click',

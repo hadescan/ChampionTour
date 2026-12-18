@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const key = 'championTour.daily.v1';
+  const key = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.daily.v1';
   const gifts = [
     {gems:5}, {gems:5,energy:20}, {gems:5,coins:100}, {gems:5,energy:30},
     {gems:5,coins:200}, {gems:5,energy:50}, {gems:10,coins:300,energy:100}
