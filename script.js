@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  const W=window.ChampionTour.world;
   const hoops = !!window.ChampionTour.basketball;
   const BOARD_COLUMNS = 7;
   const BOARD_ROWS = 9;
@@ -24,8 +25,8 @@
   const MAX_ENERGY = 100;
   const PRODUCTION_COST = DATA.producer.energyCost;
   const REGEN_INTERVAL_MS = 2 * 60 * 1000;
-  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.energy.v1';
-  const BOARD_STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.board.v2';
+  const STORAGE_KEY = (window.ChampionTour.world?.prefix ?? (window.ChampionTour.basketball ? 'basketball.' : '')) + 'championTour.prototype.energy.v1';
+  const BOARD_STORAGE_KEY = (window.ChampionTour.world?.prefix ?? (window.ChampionTour.basketball ? 'basketball.' : '')) + 'championTour.prototype.board.v2';
   const SHADOW_SOURCE = 'assets/Football/shadow.png';
   const DRAG_THRESHOLD = 7;
   const PRODUCER_PRESS_MS = 120;
@@ -103,7 +104,7 @@
   let lastSale = null;
   let specialOrderCheckScheduled = false;
 
-  const kitArt = Object.freeze(hoops ? {} : {
+  const kitArt = Object.freeze(W.chapter ? {} : {
     footballs: 'football', equipment: 'hydration', training: 'training', trophies: 'trophy'
   });
 
@@ -115,6 +116,7 @@
   }
 
   function producerSource(producerId = 'ball_basket') {
+    if(W.chapter)return DATA.producers[producerId].artwork;
     const artwork = Progression.getProducerState(producerId).artwork;
     const kit = kitArt[DATA.producers[producerId]?.chainId];
     if (kit && artwork === DATA.producers[producerId].artwork) return 'assets/kit-' + kit + '-0.png';
@@ -1154,15 +1156,17 @@
     const xpValue = document.getElementById('xpValue');
     const xpRing = document.getElementById('playerXpRing');
 
-    levelValue.textContent = String(academyState.level);
+    levelValue.textContent = String(W.offset+academyState.level);
+    if(W.offset+academyState.level>=100)levelValue.style.setProperty('font-size','14px','important');
+    if(academyState.completed&&W.chapter<12)xpValue.title='Ana ekrandan sonraki branşa geç';
     xpValue.toggleAttribute('data-max', requiredXp === null);
     xpValue.textContent = requiredXp === null
-      ? 'MAKS.'
+      ? (W.chapter===12?'MAKS.':'İLERLE ›')
       : `${academyState.xp} / ${requiredXp} XP`;
     xpRing.style.setProperty('--xp-progress', String(academyState.progress));
     const levelCard = document.querySelector('.player-level-card');
     levelCard?.style.setProperty('--xp-fill', `${academyState.progress * 100}%`);
-    levelCard?.setAttribute('aria-label', `${hoops ? "Basketbol Akademisi" : "Football Academy"} seviye ${academyState.level}`);
+    levelCard?.setAttribute('aria-label', `${W.name} seviye ${W.offset+academyState.level}`);
   }
 
   function renderAcademyWorld() {
@@ -1393,7 +1397,7 @@
         }
       } catch { replayFacility(lastCompleted, true); }
     } else if (lastCompleted >= 0) {
-      const key = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.football.reveal.v1';
+      const key = (window.ChampionTour.world?.prefix ?? (window.ChampionTour.basketball ? 'basketball.' : '')) + 'championTour.football.reveal.v1';
       try {
         if (Number(localStorage.getItem(key) || 0) < lastCompleted + 1) {
           replayFacility(lastCompleted);
@@ -1533,7 +1537,7 @@
     renderPlayerProgression();
     const current = Academy.getState();
     if (academyProgress?.levelUps?.length) {
-      celebrateEnergy(current.level, academyProgress.gemReward);
+      celebrateEnergy(W.offset+current.level, academyProgress.gemReward);
       window.setTimeout(() => {
         if (document.getElementById('sportsCampusOverlay').hidden) openSportsCampus(true);
         else if (hoops && !document.getElementById('footballRenovationScreen').hidden) renderFootballRenovation();
@@ -3720,7 +3724,7 @@
     }, 250);
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', () => W.ready.then(init,()=>{document.body.innerHTML='<button onclick="location.reload()">Saha yüklenemedi · Tekrar dene</button>'}));
 })();
 
 ;// Wrap the painted masonry and lettering together around the door arch once.

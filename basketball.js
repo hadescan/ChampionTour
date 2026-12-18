@@ -8,8 +8,7 @@
   const old=read('championTour.hoops.v1');
   const legacyLevel=Math.min(30,1+Math.floor(Math.max(0,Number(old?.done)||0)/3));
   tour.hoopsLevel=()=>read(prefix+'academy.v2')?.level||legacyLevel;
-  tour.basketball=new URLSearchParams(location.search).get('sport')==='basketball' &&
-    Number(read('championTour.prototype.academy.v2')?.level)>=30;
+  tour.basketball=tour.world.chapter===1;
   if(!tour.basketball)return;
   if(Array.isArray(old?.cells)&&old.cells.length===36&&!read(prefix+'board.v2')){
     const cells=Array(63).fill(null);

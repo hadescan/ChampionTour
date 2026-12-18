@@ -3,13 +3,14 @@
   const keys = ['prototype.academy.v2','prototype.board.v2','prototype.progression.v1',
     'prototype.producerProgression.v2','prototype.energy.v1','daily.v1','football.reveal.v1','shots.v1','hoops.v1'].map(k=>'championTour.'+k);
   keys.push(...keys.slice(0,7).map(k=>'basketball.'+k));
+  keys.push(...window.ChampionTour.world.keys.map(k=>'world.'+k));
   const backup = 'championTour.previousSave';
   const snapshot = () => keys.map(k=>JSON.parse(localStorage.getItem(k)));
   const write = data => keys.forEach((key,i)=>data[i] == null ? localStorage.removeItem(key) : localStorage.setItem(key,JSON.stringify(data[i])));
   const note = msg => el('transferNote').textContent = msg;
   el('transfer').onclick = () => {
     el('restoreTour').hidden = !localStorage.getItem(backup);
-    note('Bu cihaz • Seviye '+window.ChampionTour.AcademyProgression.getState().level);
+    note('Bu cihaz • Seviye '+(window.ChampionTour.world.offset+window.ChampionTour.AcademyProgression.getState().level));
     el('transferBox').showModal();
   };
   el('exportTour').onclick = () => {
@@ -40,12 +41,14 @@
         if(['__proto__','constructor','prototype'].includes(key) || typeof value==='string' && /[<>]/.test(value)) throw Error();
         return value;
       });
-      const level=data[0].level;
-      if(format!=='ChampionTour-1'||!Array.isArray(data)||![8,9,keys.length].includes(data.length)||
+      const level=(data[16]||data[0]).level;
+      if(data[16]&&(!Number.isInteger(data[16].chapter)||data[16].chapter<0||data[16].chapter>12))throw Error();
+      const start=data[16]?16:0;
+      if(format!=='ChampionTour-1'||!Array.isArray(data)||![8,9,16,keys.length].includes(data.length)||
         !Number.isInteger(level)||level<1||level>30||
-        !Array.isArray(data[1]?.cells)||data[1].cells.length!==63||
-        !Array.isArray(data[2]?.orders)||!data[2].economy) throw Error();
-      replace(data,'Seviye '+level+' • '+data[2].economy.coins+' altın • '+data[2].economy.gems+' elmas. Kaydı yükle?');
+        !Array.isArray(data[start+1]?.cells)||data[start+1].cells.length!==63||
+        !Array.isArray(data[start+2]?.orders)||!data[start+2].economy) throw Error();
+      replace(data,'Seviye '+level+' • '+data[start+2].economy.coins+' altın • '+data[start+2].economy.gems+' elmas. Kaydı yükle?');
     } catch {note('Kayıt yüklenemedi. Champion Tour kayıt dosyasını kontrol et.');}
   };
   const gym=el('basketGym'), ball=el('basketBall'), shot=el('shoot');

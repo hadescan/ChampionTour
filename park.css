@@ -9,3 +9,22 @@
 #tourPark button{cursor:pointer;min-height:26px}
 #tourPark nav button{font-size:clamp(12px,3vw,16px);min-height:38px;background:linear-gradient(#279c75,#08604c)}
 #tourPark aside[hidden]{display:none}
+#sportsList{width:min(88vw,360px);box-sizing:border-box;background:linear-gradient(#fff8d8,#f1d69c);color:#163a44;border:3px solid #ffe9ac;border-radius:24px;max-height:94dvh;font:inherit}
+#sportsList::backdrop{background:#092338bb}
+#sportsList h2{margin:0 0 10px;text-align:center;font-size:23px}
+#sportsList section button{width:100%;border:0;color:inherit;background:transparent;border-radius:0;display:flex;justify-content:space-between;padding:5px 10px;border-bottom:1px solid #ba93583d;font-size:clamp(13px,2dvh,17px)}
+#sportsList section button.active{color:white;background:#08735e;border-radius:12px}
+#sportsList footer{display:flex;justify-content:center;gap:5px;margin-top:12px}
+#sportsList button{font:inherit;font-size:14px;border-radius:14px;border:1px solid #ffe7ae;background:#146255;color:white;padding:8px;cursor:pointer}
+#tourPark nav button[hidden]{display:none}
+#tourPark nav button{padding:.32em .55em;font-size:clamp(11px,3.3vw,15px)}
+#tourPark nav button:first-child{background:linear-gradient(#d97b27,#964209)}
+
+#sportsList section button:hover{background:#27766b;color:white}
+#sportPreview{background:#fff3cf;color:#114347;border:3px solid #ffe8b3;border-radius:20px;padding:0 0 14px;width:min(92vw,440px);text-align:center;font:inherit}
+#sportPreview::backdrop{background:#052432b0}
+#sportPreview article{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#sportPreview article div{grid-column:1/-1;aspect-ratio:16/9;display:grid;place-items:end center;font-size:24px;color:white;text-shadow:0 2px 5px #102531,0 1px 4px #000;padding:10px;box-sizing:border-box}
+#sportPreview figure{margin:10px 0;font-size:clamp(11px,3vw,14px)}
+#sportPreview img{width:80%;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto 5px}
+#sportPreview button{font:inherit;background:#08735e;color:white;border:none;border-radius:20px;padding:8px 24px;cursor:pointer}

@@ -25,6 +25,35 @@
     const l=Math.min(...a),r=Math.max(...a),t=Math.min(...b),h=Math.max(...b);
     return {name,total,path:new Path2D(d),l,r,x:(l+r)/2,y:(t+h)/2,sport:+(i>=7)};
   });
+  const W=window.ChampionTour.world;
+  const next=document.createElement('button');
+  park.querySelector('nav').prepend(next);
+  next.onclick=W.advance;
+  const menuBox=document.createElement('dialog');
+  menuBox.id='sportsList';
+  menuBox.innerHTML='<h2>Şampiyonluk Turu</h2><section></section><footer><button>Kayıt aktar</button><button>Harita</button></footer>';
+  document.body.append(menuBox);
+  const [transfer,close]=menuBox.querySelectorAll('button');
+  transfer.onclick=()=>document.getElementById('transfer').click();
+  close.onclick=()=>menuBox.close();
+  if(W.chapter===1){
+    const gym=document.createElement('button');gym.textContent='Serbest atış';gym.onclick=()=>window.ChampionTour.openBasketGym();close.before(gym);
+  }
+  const preview=document.createElement('dialog');
+  preview.id='sportPreview';
+  preview.innerHTML='<article></article><button>Geri dön</button>';
+  preview.querySelector('button').onclick=()=>preview.close();
+  document.body.append(preview);
+  function route(){
+    const section=menuBox.querySelector('section');section.replaceChildren();
+    W.list.forEach(([id,name],i)=>{
+      const line=document.createElement('button');line.onclick=()=>{preview.showModal();W.preview(i,preview.querySelector('article'))};line.className=i===W.chapter?'active':'';
+      line.textContent=(i<W.chapter?'✓ ':i===W.chapter?'▶ ':'')+name;
+      const range=document.createElement('span');range.textContent=(30*i+1)+' – '+(30*i+30);
+      line.append(range);section.append(line);
+    });
+    menuBox.showModal();
+  }
   let images,frame,token=0,back;
   function cancel(){token++;cancelAnimationFrame(frame)}
   function draw(active,z=0,p=1){
@@ -48,7 +77,7 @@
     }
   }
   function play(a){
-    cancel();pins.hidden=true;details.textContent='Atla';
+    cancel();pins.hidden=true;details.textContent='Atla';next.hidden=true;
     const start=performance.now(),ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
     function tick(now){
       const t=(now-start)/1000;
@@ -66,27 +95,27 @@
   }
   function idle(){
     cancel();draw(areas[0]);pins.hidden=false;details.textContent='Akademiler';
-    label.textContent='Spor Kampüsü · '+areas.reduce((n,a)=>n+a.done,0)+'/58';
+    label.textContent=W.name+' · Seviye '+(W.offset+W.level)+'/390';next.hidden=W.level<30||W.chapter===12;
   }
-  details.onclick=()=>{if(details.textContent==='Atla')idle();else{cancel();park.close();back()}};
+  details.onclick=()=>{if(details.textContent==='Atla')idle();else route()};
   exit.onclick=()=>{cancel();park.close()};
   park.oncancel=cancel;
   window.openTourPark=async(state,hoops,auto,menu)=>{
     back=menu;cancel();const id=token;
-    const other=+( !hoops );
-    let level=1;
-    try{level=JSON.parse(localStorage.getItem((other?'basketball.':'')+'championTour.prototype.academy.v2'))?.level||1}catch{}
-    const left=hoops?[level-1,state.appliedLevel-1]:[state.appliedLevel-1,level-1];
+    W.level=state.appliedLevel;
+    next.hidden=true;next.textContent=(W.list[W.chapter+1]?.[1]||'')+' ›';
     let latest;
     pins.replaceChildren();pins.hidden=true;details.textContent='Akademiler';label.textContent='Kampüs açılıyor…';
     park.showModal();
     for(const a of areas){
-      a.done=Math.max(0,Math.min(a.total,left[a.sport]));left[a.sport]-=a.done;
-      if(a.done&&a.sport===+hoops)latest=a;
+      const i=a.name==='İdare merkezi'?-1:W.list.findIndex(v=>v[1]===a.name);
+      a.total=i<0?13:29;
+      a.done=i<0?W.chapter+Number(W.level===30):i<W.chapter?29:i===W.chapter?W.level-1:0;
+      if(i===W.chapter&&a.done)latest=a;
       const pin=document.createElement('button');
       pin.style.left=a.x/10.24+'%';pin.style.top=a.y/15.36+'%';
       pin.textContent=(a.done?'▶ ':'')+a.name;
-      pin.onclick=()=>{if(a.done)play(a);else label.textContent=a.name+' · '+(a.sport?'Basketbol':'Futbol')+' Sv. '+(2+areas.slice(0,areas.indexOf(a)).reduce((n,v)=>n+(v.sport===a.sport?v.total:0),0))};
+      pin.onclick=()=>{if(a.done)play(a);else label.textContent=a.name+' · Sv. '+(i<0?30:i*30+2)};
       pins.append(pin);
     }
     if(!images)images=['park-before.png','park-after.png'].map(src=>{const img=new Image();img.src=src;return img});
