@@ -1,7 +1,7 @@
 (() => {
   const el = id => document.getElementById(id);
   const keys = ['prototype.academy.v2','prototype.board.v2','prototype.progression.v1',
-    'prototype.producerProgression.v2','prototype.energy.v1','daily.v1','football.reveal.v1','shots.v1'].map(k=>'championTour.'+k);
+    'prototype.producerProgression.v2','prototype.energy.v1','daily.v1','football.reveal.v1','shots.v1','hoops.v1'].map(k=>'championTour.'+k);
   const backup = 'championTour.previousSave';
   const snapshot = () => keys.map(k=>JSON.parse(localStorage.getItem(k)));
   const write = data => keys.forEach((key,i)=>data[i] == null ? localStorage.removeItem(key) : localStorage.setItem(key,JSON.stringify(data[i])));
@@ -40,7 +40,7 @@
         return value;
       });
       const level=data[0].level;
-      if(format!=='ChampionTour-1'||!Array.isArray(data)||data.length!==keys.length||
+      if(format!=='ChampionTour-1'||!Array.isArray(data)||(data.length!==keys.length&&data.length!==8)||
         !Number.isInteger(level)||level<1||level>30||
         !Array.isArray(data[1]?.cells)||data[1].cells.length!==63||
         !Array.isArray(data[2]?.orders)||!data[2].economy) throw Error();
@@ -70,6 +70,7 @@
     if(attempts===5){
       cancelAnimationFrame(frame);
       localStorage.setItem(keys[7],Math.max(hits,Number(localStorage.getItem(keys[7]))||0));
+      el('score').textContent+=' · +'+window.ChampionTour.shotBonus(hits)+' enerji';
       shot.textContent='Tekrar oyna';
     }
   };
