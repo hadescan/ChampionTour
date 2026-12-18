@@ -3,8 +3,8 @@ window.ChampionTour = window.ChampionTour || {};
 window.ChampionTour.AcademyProgression = (function () {
   'use strict';
 
-  const STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.academy.v2';
-  const LEGACY_STORAGE_KEY = (window.ChampionTour.basketball ? 'basketball.' : '') + 'championTour.prototype.academy.v1';
+  const STORAGE_KEY = (window.ChampionTour.world?.prefix ?? (window.ChampionTour.basketball ? 'basketball.' : '')) + 'championTour.prototype.academy.v2';
+  const LEGACY_STORAGE_KEY = (window.ChampionTour.world?.prefix ?? (window.ChampionTour.basketball ? 'basketball.' : '')) + 'championTour.prototype.academy.v1';
   const CONTENT = window.ChampionTour.SportsContent;
   const DATA = window.ChampionTour.GameData;
   const ACADEMIES = CONTENT.academies;
@@ -51,6 +51,7 @@ window.ChampionTour.AcademyProgression = (function () {
   function load() {
     const saved = readSavedState();
     if (!saved) return;
+    state.chapter = window.ChampionTour.world?.chapter || 0;
     state.level = Math.max(1, Math.min(MAX_LEVEL, Math.floor(Number(saved.level) || 1)));
     state.xp = Math.max(0, Math.floor(Number(saved.xp) || 0));
     state.totalXp = Math.max(
@@ -61,7 +62,7 @@ window.ChampionTour.AcademyProgression = (function () {
     );
     // Backfill earned upgrades without charging existing saves.
     state.appliedLevel = state.level;
-    state.activeAcademyId = String(saved.activeAcademyId || 'football');
+    state.activeAcademyId = window.ChampionTour.world?.id || String(saved.activeAcademyId || 'football');
     if (state.level === MAX_LEVEL) state.xp = 0;
     save();
   }
