@@ -1935,7 +1935,8 @@ html body, html body *, html body *::before, html body *::after {
 }
 .campus-academy-card.is-locked .campus-academy-art {filter:saturate(.72);}
 .campus-art-basketball,.campus-art-shooting,.campus-art-horse {--cx:100%;}
-.campus-art-baseball,.campus-art-shooting {--cy:50%;}
+.campus-art-shooting {--cy:50%;}
+#campusAcademyGrid .campus-academy-card .campus-art-handball {background:url("handball.png") center 55% / cover no-repeat;}
 .campus-art-swimming,.campus-art-horse {--cy:100%;}
 .campus-academy-art > * {display:none;}
 .campus-academy-copy {padding:9px 12px 15px;min-height:92px;}
